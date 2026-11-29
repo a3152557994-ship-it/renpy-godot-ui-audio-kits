@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NEON BREACH — Cyberpunk Terminal UI &amp; Audio Preview</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+body{min-height:100dvh;background:#050910 url("assets/Backgrounds/cyber_menu_static_1080p.png") center/cover fixed;color:#dffaff;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.cbtn{width:min(320px,88vw);height:58px;padding-left:24px;border:none;cursor:pointer;display:flex;align-items:center;font-weight:700;letter-spacing:1.4px;color:#dffaff;background:url("assets/UI/Buttons/btn_normal.png") center/100% 100%;text-decoration:none}
+.cbtn:hover{background-image:url("assets/UI/Buttons/btn_hover.png");color:#fff}
+.cbtn:active{background-image:url("assets/UI/Buttons/btn_pressed.png")}
+</style></head><body>
+<div class="bar">
+  <a class="cbtn" style="width:170px;height:48px" href="../../index.html">&larr; ALL KITS</a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="cbtn" style="width:240px;height:48px" id="duckBtn" onclick="toggleDuck()">1.8kHz DUCK: OFF</button>
+    <a class="cbtn" style="width:260px;height:48px;color:#ffb41e" href="https://a3152557994-ship-it.itch.io/neon-breach-cyberpunk-ui-audio-kit" target="_blank">PRO PACK (40% OFF $2.99)</a>
+  </div>
+</div>
+<div style="margin:auto 0;display:flex;flex-direction:column;gap:12px">
+  <h1 style="font-size:44px;letter-spacing:3px;text-shadow:0 0 24px rgba(0,240,255,0.5)">NEON BREACH</h1>
+  <button class="cbtn" onmouseenter="sfx('ui_hover_tick.wav')" onclick="sfx('ui_click_confirm.wav');startBgm()">INITIALIZE LOOP + SFX</button>
+  <button class="cbtn" onmouseenter="sfx('ui_hover_tick.wav')" onclick="sfx('ui_click_confirm.wav');toggleDuck()">TOGGLE 1.8kHz VOCAL DUCK</button>
+</div>
+<div style="background:rgba(4,8,16,0.88);border:1.5px solid #00f0ff;padding:14px 18px;border-radius:10px;font-size:13px">
+  NEON BREACH v2.0 ships 1080p animated rain terminal MP4 + 60 2x Retina UI PNGs + 20 Sci-Fi SFX + 3 seamless stems (Ren'Py 8 / Godot 4 / Unity).
+</div>
+<script>
+const probe=document.createElement("audio"),canOgg=!!(probe.canPlayType&&probe.canPlayType('audio/ogg;codecs="vorbis"').replace(/no/,""));
+const bgm=new Audio();bgm.loop=true;bgm.volume=0.75;let soft=false;
+function sfx(f){try{const a=new Audio("assets/Audio/SFX/"+f);a.volume=0.85;a.play().catch(()=>{})}catch{}}
+function setSrc(d){const t=bgm.currentTime||0,p=bgm.paused;bgm.src=(d&&canOgg)?"assets/Audio/BGM_Dialogue_Layers/01_MainMenu_NeonRain_Dialogue_Soft_Loop.ogg":"assets/Audio/BGM/01_MainMenu_NeonRain_Loop"+(canOgg?".ogg":".mp3");bgm.onloadedmetadata=()=>{try{bgm.currentTime=t%(bgm.duration||1)}catch{};if(!p)bgm.play().catch(()=>{})};if(p)bgm.play().catch(()=>{})}
+function startBgm(){setSrc(soft);bgm.play().catch(()=>{})}
+function toggleDuck(){soft=!soft;document.getElementById("duckBtn").textContent="1.8kHz DUCK: "+(soft?"ON":"OFF");setSrc(soft);bgm.play().catch(()=>{})}
+</script></body></html>
