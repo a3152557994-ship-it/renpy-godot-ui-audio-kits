@@ -48,5 +48,5 @@ $AdaptiveAudioDucking.set_dialogue_ducking(true) # Zero phase-drift 1.8kHz soft 
 | Edition | UI PNGs (3 Color Themes) | Tactile 48kHz SFX | Seamless BGM + 1.8kHz Stems | License & Support |
 |---|---|---|---|---|
 | **GitHub MIT Starter** (This Repo) | Starter sample buttons & boxes | 2–8 starter WAVs | 1 compressed starter loop | Free MIT code + sample preview |
-| **Pro Complete Pack** ([**40% OFF $2.99 on itch.io**](https://itch.io/s/222281/creator-day-black-friday-2026)) | **All 60+ 2x Retina UI PNGs** (3 colorways × 4 states + 24 icons) | **All 20 48kHz stereo WAVs** | **All 3 WAV + OGG + MP3 loops + 3 `Dialogue_Soft` stems** | Unlimited commercial Steam/itch rights + 14-day refund + 24h fix |
+| **Pro Complete Pack** ([**40% OFF $2.99 on itch.io**](https://itch.io/s/222281/creator-day-black-friday-2026)) | **All 60+ 2x Retina UI PNGs** (3 colorways × 4 states + 24 icons) | **All 20 48kHz stereo WAVs** | **All 3 WAV + OGG + MP3 loops + 3 `Dialogue_Soft` stems** | Unlimited commercial Steam/itch rights + Free Lite try-before-buy + 24h engine fix |
 | **All-Access Studio Bundle** | **Unlock all 3 Pro Packs (`$8.97` Sale)** | **All 60 SFX** | **All 9 BGM + 9 Stems** | Early buyers unlock upcoming Zero-AI kits at massive savings! |
