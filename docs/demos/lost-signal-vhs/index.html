@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>LOST SIGNAL VHS — Interactive UI &amp; Adaptive Audio Live Preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100dvh;
+    background: #121218 url("LostSignalVHS_Pro/Backgrounds/bg_scene_01_1080p.jpg") no-repeat center / cover fixed;
+    color: #d8ffe8;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 14px 16px 12px; transition: background-image 0.4s ease;
+  }
+  .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .hud-pill {
+    background: url("LostSignalVHS_Pro/UI/Panels/cozy_hud_pill.png") no-repeat center / 100% 100%;
+    padding: 12px 24px; font-weight: 800; font-size: 14px; color: #d8ffe8;
+  }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill-btn {
+    height: 42px; padding: 0 15px; border-radius: 10px; border: 2px solid #52ff9a;
+    background: rgba(15,15,24,0.82); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .pill-btn.active { background: #52ff9a; color: #111; }
+  .choices { display: flex; flex-direction: column; gap: 10px; width: min(520px, 94vw); margin: auto; padding: 10px 0; }
+  .ch-btn {
+    min-height: 54px; border: none; cursor: pointer; padding: 10px 24px;
+    background: url("LostSignalVHS_Pro/UI/Panels/vn_choice_normal.png") no-repeat center / 100% 100%;
+    color: #d8ffe8; font-weight: 700; font-size: 15px; transition: transform 0.12s ease;
+  }
+  .ch-btn:hover { background-image: url("LostSignalVHS_Pro/UI/Panels/vn_choice_hover.png"); transform: translateY(-2px); }
+  .dlg-wrap { width: min(920px, 96vw); margin: 0 auto; position: relative; padding-top: 26px; cursor: pointer; }
+  .nameplate {
+    position: absolute; top: 0; left: 26px; min-width: 240px; height: 44px; padding: 0 20px;
+    background: url("LostSignalVHS_Pro/UI/Panels/vn_nameplate_tag.png") no-repeat center / 100% 100%;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #d8ffe8;
+  }
+  .dlg-box {
+    min-height: 150px; padding: 34px 36px 24px;
+    background: url("LostSignalVHS_Pro/UI/Panels/vn_dialogue_box.png") no-repeat center / 100% 100%;
+    font-size: 16px; line-height: 1.5; font-weight: 600;
+  }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: none;
+    align-items: center; justify-content: center; z-index: 50; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-win {
+    width: min(560px, 95vw); padding: 28px;
+    background: url("LostSignalVHS_Pro/UI/Panels/modal_settings_window.png") no-repeat center / 100% 100%;
+    text-align: center; color: #d8ffe8;
+  }
+  .slot-row { display: flex; gap: 10px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
+  .slot {
+    width: 72px; height: 72px; padding: 12px; cursor: pointer;
+    background: url("LostSignalVHS_Pro/UI/Panels/inventory_slot_normal.png") no-repeat center / 100% 100%;
+  }
+  .slot.sel { background-image: url("LostSignalVHS_Pro/UI/Panels/inventory_slot_selected.png"); }
+  .slot img { width: 100%; height: 100%; object-fit: contain; }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="hud-pill" id="hudTxt">REC ● SP 00:14:22</div>
+    <div class="top-actions">
+      <button class="pill-btn" onclick="cycleBgm()">🎵 Switch BGM Loop</button>
+      <button class="pill-btn" id="duckBtn" onclick="toggleDuck()">🎧 1.8kHz Ducking: OFF</button>
+      <button class="pill-btn" onclick="openModal()">🗂️ Open Modal</button>
+    </div>
+  </div>
+
+  <div class="choices">
+    <button class="ch-btn" onclick="openModal()">📼 Insert Evidence Tape #04 [PLAY]</button>
+    <button class="ch-btn" onclick="nextLine()">📁 Open Classified Case Dossier</button>
+    <button class="ch-btn" onclick="switchScene()">📺 Switch VCR Blue-Screen / Corridor CCTV</button>
+  </div>
+
+  <div class="dlg-wrap" onclick="nextLine()">
+    <div class="nameplate">TAPE #04 // 11.28.1994</div>
+    <div class="dlg-box" id="dlgTxt">"PLAY ▶ [SP] 00:14:22 — Authentic VCR Blue-Screen & Phosphor Camcorder GUI + 20 cassette/CRT SFX + 3 analog dread loops (Zero AI!)."</div>
+  </div>
+
+  <div class="modal-bg" id="modalBg" onclick="closeModal()">
+    <div class="modal-win" onclick="event.stopPropagation()">
+      <h3 style="margin-bottom:8px;">CLASSIFIED CASE DOSSIER // TAPE #04</h3>
+      <p style="font-size:13px;opacity:0.9;">BGM automatically crossfaded to its <b>0.00ms 1.8kHz Dialogue_Soft stem</b> for clean reading!</p>
+      
+      <div class="slot-row">
+        <div class="slot sel" onclick="pickSlot(this, 0)"><img src="LostSignalVHS_Pro/UI/Icons/icon_rec.png" /></div>
+        <div class="slot" onclick="pickSlot(this, 1)"><img src="LostSignalVHS_Pro/UI/Icons/icon_vhs_tape.png" /></div>
+        <div class="slot" onclick="pickSlot(this, 2)"><img src="LostSignalVHS_Pro/UI/Icons/icon_cam.png" /></div>
+        <div class="slot" onclick="pickSlot(this, 3)"><img src="LostSignalVHS_Pro/UI/Icons/icon_lock.png" /></div>
+      </div>
+      <button class="pill-btn active" onclick="closeModal()">Close Window [ESC]</button>
+    </div>
+  </div>
+
+<script>
+  const SFX = "LostSignalVHS_Pro/Audio/SFX/";
+  const probe = document.createElement("audio");
+  const canOgg = !!(probe.canPlayType && probe.canPlayType('audio/ogg; codecs="vorbis"').replace(/no/, ""));
+  const ext = canOgg ? ".ogg" : ".mp3";
+  const STEMS = ['01_BlueScreen_12AM_Hum', '02_Corridor_Fluorescent_Dread', '03_Signal_Intrusion_Panic'];
+  const LINES = ['"PLAY ▶ [SP] 00:14:22 — Authentic VCR Blue-Screen & Phosphor Camcorder GUI + 20 cassette/CRT SFX + 3 analog dread loops (Zero AI!)."', '"Includes a drop-in Ren\'Py 8 live `vhs_camcorder_osd` screen (`REC / PLAY / PAUSE` + timestamp) & Godot 4 CRT/UI theme!"', '"Toggle 1.8kHz Submenu/Dossier Ducking above so unsettling tape drones never drown out investigation text."'];
+  let idx = 0, lineIdx = 0, soft = false, autoSoft = false, sc = 0;
+  const bgm = new Audio(); bgm.loop = true; bgm.volume = 0.76;
+
+  function urlFor(i, s) {
+    return s && canOgg
+      ? "LostSignalVHS_Pro/Audio/BGM_Dialogue_Layers/" + STEMS[i] + "_Dialogue_Soft_Loop.ogg"
+      : "LostSignalVHS_Pro/Audio/BGM/" + STEMS[i] + "_Loop" + ext;
+  }
+  bgm.src = urlFor(0, false);
+
+  function sfx(f) { const a = new Audio(SFX + f); a.volume = 0.82; a.play().catch(()=>{}); }
+  document.querySelectorAll("button").forEach(b => b.addEventListener("mouseenter", () => sfx("02_crt_static_hover.wav")));
+
+  function syncDuck(s) {
+    soft = s;
+    const t = bgm.currentTime || 0, p = bgm.paused;
+    bgm.src = urlFor(idx, soft); bgm.loop = true;
+    bgm.addEventListener("loadedmetadata", function once() {
+      bgm.removeEventListener("loadedmetadata", once);
+      if (t > 0 && t < bgm.duration) bgm.currentTime = t;
+      if (!p) bgm.play().catch(()=>{});
+    });
+    if (!p) bgm.play().catch(()=>{});
+    const b = document.getElementById("duckBtn");
+    b.classList.toggle("active", soft);
+    b.textContent = soft ? "🎧 1.8kHz Ducking: ON" : "🎧 1.8kHz Ducking: OFF";
+  }
+  function toggleDuck() { sfx("05_cam_rec_on.wav"); autoSoft = false; if (bgm.paused) bgm.play().catch(()=>{}); syncDuck(!soft); }
+  function cycleBgm() { sfx("03_tape_latch_ok.wav"); if (!bgm.paused) idx = (idx + 1) % STEMS.length; bgm.src = urlFor(idx, soft); bgm.play().catch(()=>{}); }
+  function nextLine() { sfx("12_tape_advance.wav"); if (bgm.paused) bgm.play().catch(()=>{}); lineIdx = (lineIdx + 1) % LINES.length; document.getElementById("dlgTxt").textContent = LINES[lineIdx]; }
+  function switchScene() {
+    sfx("09_file_folder_flip.wav"); sc = 1 - sc;
+    document.body.style.backgroundImage = `url('LostSignalVHS_Pro/Backgrounds/bg_scene_0${sc+1}_1080p.jpg')`;
+    idx = sc === 0 ? 0 : 2; bgm.src = urlFor(idx, soft); bgm.play().catch(()=>{});
+  }
+  function openModal() { sfx("14_item_box_creak.wav"); if (bgm.paused) bgm.play().catch(()=>{}); document.getElementById("modalBg").classList.add("open"); if (!soft) { autoSoft = true; syncDuck(true); } }
+  function closeModal() { sfx("04_tape_eject_back.wav"); document.getElementById("modalBg").classList.remove("open"); if (autoSoft) { autoSoft = false; syncDuck(false); } }
+  function pickSlot(el) { sfx("15_flashlight_click.wav"); document.querySelectorAll(".slot").forEach(x=>x.classList.remove("sel")); el.classList.add("sel"); }
+</script>
+</body>
+</html>

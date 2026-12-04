@@ -1,41 +1,476 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>COZY FROST — Live Interactive Lite Preview</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>COZY FROST — Interactive Live Preview Visual Novel &amp; Cozy RPG UI + 20 Juicy SFX + Dynamic BGM Demo</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{min-height:100dvh;background:#241b17 url("assets/Backgrounds/bg_rainy_cafe_1080p.jpg") center/cover fixed;color:#543b2e;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
-.btn{height:50px;padding:0 22px;border:none;cursor:pointer;font-weight:700;color:#4e382c;background:url("assets/UI/Buttons/btn_cream_normal.png") center/100% 100%}
-.btn:hover{background-image:url("assets/UI/Buttons/btn_cream_hover.png")}
-.btn:active{background-image:url("assets/UI/Buttons/btn_cream_pressed.png")}
-.choices{display:flex;flex-direction:column;gap:10px;width:min(480px,92vw);margin:auto}
-.ch{height:54px;border:none;cursor:pointer;font-weight:700;font-size:15px;color:#5c4336;background:url("assets/UI/Panels/vn_choice_normal.png") center/100% 100%}
-.ch:hover{background-image:url("assets/UI/Panels/vn_choice_hover.png")}
-.dlg-wrap{width:min(880px,96vw);margin:0 auto;position:relative;padding-top:24px}
-.name{position:absolute;top:0;left:24px;width:190px;height:42px;background:url("assets/UI/Panels/vn_nameplate_tag.png") center/100% 100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
-.box{min-height:142px;padding:30px;background:url("assets/UI/Panels/vn_dialogue_box_frosted.png") center/100% 100%;font-size:16px;font-weight:600;line-height:1.5}
-</style></head><body>
-<div class="bar">
-  <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="../../index.html">&larr; All Kits</a>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn" id="duckBtn" onclick="toggleDuck()">🎧 1.8kHz Ducking: OFF</button>
-    <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;color:#2e5229" href="https://a3152557994-ship-it.itch.io/cozy-frost-ui-audio-kit" target="_blank">Get Pro (40% OFF $2.99)</a>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "Arial Rounded MT Bold", "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    min-height: 100dvh;
+    background: #2b221e url("CozyFrost_Pro/Backgrounds/bg_rainy_cafe_1080p.jpg") no-repeat center / cover fixed;
+    color: #5c4336;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px 16px 12px;
+    transition: background-image 0.45s ease;
+  }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .hud-pill {
+    background: url("CozyFrost_Pro/UI/Panels/cozy_hud_pill.png") no-repeat center / 100% 100%;
+    width: 260px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    padding-left: 62px;
+    padding-right: 18px;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 14px;
+    color: #5a4033;
+  }
+  .icon-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .ico-btn {
+    width: 52px;
+    height: 52px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .ico-btn img { width: 100%; height: 100%; object-fit: contain; }
+  .ico-btn:hover { transform: translateY(-3px) scale(1.06); }
+  .ico-btn:active { transform: scale(0.92); }
+  .duck-pill {
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 99px;
+    border: 2.5px solid #8c6b56;
+    background: rgba(255, 250, 244, 0.94);
+    color: #5c4336;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .duck-pill.active {
+    background: #dceed6;
+    border-color: #537a4c;
+    color: #365431;
+  }
+
+  .center-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: auto 0;
+    padding: 12px 0;
+  }
+  .choice-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(490px, 94vw);
+  }
+  .vn-choice {
+    height: 56px;
+    background: url("CozyFrost_Pro/UI/Panels/vn_choice_normal.png") no-repeat center / 100% 100%;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: #634638;
+    transition: transform 0.12s ease;
+    padding: 0 24px;
+  }
+  .vn-choice:hover {
+    background-image: url("CozyFrost_Pro/UI/Panels/vn_choice_hover.png");
+    transform: translateY(-2px);
+  }
+  .vn-choice:active { transform: scale(0.98); }
+
+  .dialogue-wrap {
+    width: min(920px, 96vw);
+    margin: 0 auto;
+    position: relative;
+    padding-top: 26px;
+  }
+  .nameplate {
+    position: absolute;
+    top: 0;
+    left: 28px;
+    width: 196px;
+    height: 44px;
+    background: url("CozyFrost_Pro/UI/Panels/vn_nameplate_tag.png") no-repeat center / 100% 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.8px;
+    z-index: 2;
+  }
+  .dialogue-box {
+    background: url("CozyFrost_Pro/UI/Panels/vn_dialogue_box_frosted.png") no-repeat center / 100% 100%;
+    min-height: 162px;
+    padding: 34px 34px 24px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .dialogue-text {
+    font-size: clamp(14px, 2.8vw, 17.5px);
+    line-height: 1.58;
+    color: #543b2e;
+    font-weight: 600;
+  }
+  .dialogue-hint {
+    font-size: 12px;
+    color: #9e7864;
+    margin-top: 8px;
+    text-align: right;
+  }
+  .comm-ribbon {
+    width: min(920px, 96vw);
+    margin: 8px auto 0;
+    background: rgba(255, 250, 244, 0.94);
+    border: 2.5px solid #92725c;
+    border-radius: 16px;
+    padding: 8px 16px;
+    font-size: 12.5px;
+    color: #543b2e;
+    text-align: center;
+    line-height: 1.45;
+    user-select: text;
+  }
+  .comm-ribbon a {
+    color: #3d6b35;
+    font-weight: 800;
+    text-decoration: underline;
+  }
+
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(44, 30, 22, 0.56);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    padding: 14px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-panel {
+    width: min(560px, 95vw);
+    background: #fffaf4;
+    border: 4px solid #92725c;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 20px 48px rgba(42, 28, 20, 0.35);
+    user-select: text;
+  }
+  .modal-head {
+    background: #dceed6;
+    border-bottom: 3px solid #92725c;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 17px;
+    color: #466141;
+  }
+  .modal-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .inv-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .inv-slot {
+    aspect-ratio: 1;
+    background: url("CozyFrost_Pro/UI/Panels/inventory_slot_normal.png") no-repeat center / 100% 100%;
+    border: none;
+    cursor: pointer;
+    padding: 14px;
+  }
+  .inv-slot.selected { background-image: url("CozyFrost_Pro/UI/Panels/inventory_slot_selected.png"); }
+  .inv-slot img { width: 100%; height: 100%; object-fit: contain; }
+  .cozy-btn {
+    height: 52px;
+    padding: 0 22px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    color: #4f392c;
+    background: url("CozyFrost_Pro/UI/Buttons/btn_matcha_normal.png") no-repeat center / 100% 100%;
+  }
+  .cozy-btn:hover { background-image: url("CozyFrost_Pro/UI/Buttons/btn_matcha_hover.png"); }
+  .cozy-btn:active { background-image: url("CozyFrost_Pro/UI/Buttons/btn_matcha_pressed.png"); }
+  .cozy-btn.peach { background-image: url("CozyFrost_Pro/UI/Buttons/btn_peach_normal.png"); color: #6e372c; }
+  .toast {
+    position: fixed;
+    top: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fffaf4;
+    border: 3px solid #92725c;
+    border-radius: 99px;
+    padding: 8px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #5c4336;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 40;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <div class="toast" id="toast">Game Saved! ✨</div>
+
+  <header class="top-bar">
+    <div class="hud-pill">
+      <span>PRO KIT • LIVE PREVIEW</span>
+      <span id="coinCount">🪙 420</span>
+    </div>
+    <div class="icon-bar">
+      <button class="duck-pill" id="duckPill" onclick="toggleDuck()">🎧 Dialogue Soft: OFF</button>
+      <button class="ico-btn" title="Switch BGM (.OGG Zero-Gap)" onclick="cycleBgm()"><img src="CozyFrost_Pro/UI/Icons/icon_volume_on.png" alt="BGM" /></button>
+      <button class="ico-btn" title="Inventory" onclick="openModal('invModal')"><img src="CozyFrost_Pro/UI/Icons/icon_backpack.png" alt="Bag" /></button>
+      <button class="ico-btn" title="Settings" onclick="openModal('setModal')"><img src="CozyFrost_Pro/UI/Icons/icon_settings.png" alt="Settings" /></button>
+      <button class="ico-btn" title="Save Game" onclick="saveGame()"><img src="CozyFrost_Pro/UI/Icons/icon_save.png" alt="Save" /></button>
+      <button class="ico-btn" title="Collect Coin" onclick="collectCoin()"><img src="CozyFrost_Pro/UI/Icons/icon_coin.png" alt="Coin" /></button>
+    </div>
+  </header>
+
+  <section class="center-stage">
+    <div class="choice-stack">
+      <button class="vn-choice" onclick="switchScene(0)">☕ Rainy Matcha Café Scene + Morning BGM</button>
+      <button class="vn-choice" onclick="switchScene(1)">🌸 Sakura Sunset Veranda + Twilight BGM</button>
+      <button class="vn-choice" onclick="openModal('setModal')">⚙️ Test Settings Modal + Dialogue Ducking</button>
+    </div>
+  </section>
+
+  <div>
+    <section class="dialogue-wrap">
+      <div class="nameplate" id="speaker">MOMO • BARISTA</div>
+      <div class="dialogue-box" onclick="nextLine()">
+        <div class="dialogue-text" id="dlgText">
+          "Welcome to Cozy Frost! All 60 Retina UI widgets, 20 tactile SFX, 48kHz WAV/OGG loops &amp; 1.8kHz Dialogue Soft ducking layers are ready to test right here! Scroll down to unlock the complete 89-asset Pro v1.1 Commercial Kit (40% OFF $2.99)!"
+        </div>
+        <div class="dialogue-hint">Tap dialogue box to advance text ▼</div>
+      </div>
+    </section>
+    <div class="comm-ribbon">
+      🛠️ <strong>Lifetime Commercial License (Ren'Py 8 / Godot 4 / Unity)!</strong> Need matching custom adaptive loops, foley SFX, or full UI skinning tailored to your Steam / Mobile release? Commission a fast-turnaround custom pack → <a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a>
+    </div>
   </div>
-</div>
-<div class="choices">
-  <button class="ch" onclick="playSfx('01_ui_pop_soft.wav');startBgm()">☕ Play Matcha Cafe BGM + Pop SFX</button>
-  <button class="ch" onclick="playSfx('03_ui_confirm_chime.wav')">✨ Audition Confirm Chime (48kHz WAV)</button>
-  <button class="ch" onclick="playSfx('16_ui_coin_collect.wav')">🪙 Audition Coin Collect SFX</button>
-</div>
-<div class="dlg-wrap" onclick="playSfx('12_ui_dialogue_advance.wav')">
-  <div class="name">COZY BARISTA</div>
-  <div class="box">Tap any choice above, then toggle <b>1.8kHz Ducking</b> at top right to hear how the 0.00ms stem clears room for voice &amp; reading!</div>
-</div>
+
+  <!-- Settings Modal -->
+  <div class="modal-bg" id="setModal" onclick="closeModals()">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <span>⚙️ Settings UI Controls &amp; Custom Orders</span>
+        <button class="ico-btn" style="width:36px;height:36px;" onclick="closeModals()"><img src="CozyFrost_Pro/UI/Icons/icon_close.png" alt="Close" /></button>
+      </div>
+      <div class="modal-body">
+        <div class="ctrl-row">
+          <span>Music Volume</span>
+          <input type="range" min="0" max="100" value="72" oninput="setVol(this.value)" style="width:180px;accent-color:#8aba7e;" />
+        </div>
+        <div class="ctrl-row">
+          <span>Cozy Auto-Advance</span>
+          <img id="togImg" src="CozyFrost_Pro/UI/Controls/toggle_on.png" style="height:36px;cursor:pointer;" onclick="flipToggle()" />
+        </div>
+        <div class="ctrl-row">
+          <span>Typewriter Blip SFX</span>
+          <img id="chkImg" src="CozyFrost_Pro/UI/Controls/checkbox_checked.png" style="height:36px;cursor:pointer;" onclick="flipCheck()" />
+        </div>
+        <div style="background:#f3f9ef;border:2px solid #8aba7e;border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.5;color:#3d5937;">
+          ☕ <strong>Unlock All 89 Commercial Files Below (40% OFF $2.99)!</strong> custom Steam/Mobile UI + audio commissions open → <a href="mailto:a3152557994@gmail.com" style="color:#2b5424;font-weight:800;">a3152557994@gmail.com</a>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button class="cozy-btn peach" onclick="playSfx('19_ui_error_bonk.wav')">Test Bonk SFX</button>
+          <button class="cozy-btn" onclick="playSfx('17_ui_quest_complete.wav');closeModals()">Apply &amp; Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inventory Modal -->
+  <div class="modal-bg" id="invModal" onclick="closeModals()">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <span>🎒 Cozy Inventory &amp; 24 Icon Kit (Live Preview)</span>
+        <button class="ico-btn" style="width:36px;height:36px;" onclick="closeModals()"><img src="CozyFrost_Pro/UI/Icons/icon_close.png" alt="Close" /></button>
+      </div>
+      <div class="modal-body">
+        <div class="inv-grid">
+          <button class="inv-slot selected" onclick="selectSlot(this,'Matcha Latte')"><img src="CozyFrost_Pro/UI/Icons/icon_coffee.png" /></button>
+          <button class="inv-slot" onclick="selectSlot(this,'Lucky Star')"><img src="CozyFrost_Pro/UI/Icons/icon_star.png" /></button>
+          <button class="inv-slot" onclick="selectSlot(this,'Town Map')"><img src="CozyFrost_Pro/UI/Icons/icon_map.png" /></button>
+          <button class="inv-slot" onclick="selectSlot(this,'Quest Scroll')"><img src="CozyFrost_Pro/UI/Icons/icon_quest.png" /></button>
+          <button class="inv-slot" onclick="selectSlot(this,'Fresh Leaf')"><img src="CozyFrost_Pro/UI/Icons/icon_leaf.png" /></button>
+          <button class="inv-slot" onclick="selectSlot(this,'Gold Coin')"><img src="CozyFrost_Pro/UI/Icons/icon_coin.png" /></button>
+          <button class="inv-slot" onclick="selectSlot(this,'Full Heart')"><img src="CozyFrost_Pro/UI/Icons/icon_heart_full.png" /></button>
+          <button class="inv-slot" onclick="selectSlot(this,'Secret Key Lock')"><img src="CozyFrost_Pro/UI/Icons/icon_lock.png" /></button>
+        </div>
+        <div id="slotNote" style="font-size:13px;font-weight:700;color:#7a5a48;">Selected: Matcha Latte (Equipped!)</div>
+      </div>
+    </div>
+  </div>
+
 <script>
-const probe=document.createElement("audio"),canOgg=!!(probe.canPlayType&&probe.canPlayType('audio/ogg;codecs="vorbis"').replace(/no/,""));
-const bgm=new Audio();bgm.loop=true;bgm.volume=0.75;let soft=false;
-function sfx(f){try{const a=new Audio("assets/Audio/SFX/"+f);a.volume=0.85;a.play().catch(()=>{})}catch{}}
-function playSfx(f){sfx(f)}
-function setSrc(d){const t=bgm.currentTime||0,p=bgm.paused;bgm.src=(d&&canOgg)?"assets/Audio/BGM_Dialogue_Layers/01_Morning_Matcha_Cafe_Dialogue_Soft_Loop.ogg":"assets/Audio/BGM/01_Morning_Matcha_Cafe_Loop"+(canOgg?".ogg":".mp3");bgm.onloadedmetadata=()=>{try{bgm.currentTime=t%(bgm.duration||1)}catch{};if(!p)bgm.play().catch(()=>{})};if(p)bgm.play().catch(()=>{})}
-function startBgm(){setSrc(soft);bgm.play().catch(()=>{})}
-function toggleDuck(){soft=!soft;document.getElementById("duckBtn").textContent="🎧 1.8kHz Ducking: "+(soft?"ON":"OFF");sfx("02_ui_hover_wood.wav");setSrc(soft);bgm.play().catch(()=>{})}
-</script></body></html>
+  const SFX_BASE = "CozyFrost_Pro/Audio/SFX/";
+  const probe = document.createElement("audio");
+  const canOgg = !!(probe.canPlayType && probe.canPlayType('audio/ogg; codecs="vorbis"').replace(/no/, ""));
+  const ext = canOgg ? ".ogg" : ".mp3";
+
+  const BGMS = [
+    { name: "01 Morning Matcha Café (94 BPM)", stem: "01_Morning_Matcha_Cafe" },
+    { name: "02 Rainy Afternoon Lo-Fi (78 BPM)", stem: "02_Rainy_Afternoon_LoFi" },
+    { name: "03 Sakura Courtyard Twilight (120 BPM)", stem: "03_Sakura_Twilight" }
+  ];
+
+  function getBgmUrl(idx, soft) {
+    if (soft && canOgg) {
+      return "CozyFrost_Pro/Audio/BGM_Dialogue_Layers/" + BGMS[idx].stem + "_Dialogue_Soft_Loop.ogg";
+    }
+    return "CozyFrost_Pro/Audio/BGM/" + BGMS[idx].stem + "_Loop" + ext;
+  }
+
+  const bgm = new Audio(getBgmUrl(0, false));
+  bgm.loop = true; bgm.volume = 0.72;
+  let bgmIdx = 0, coins = 420, togOn = true, chkOn = true, lineIdx = 0, isSoft = false, autoSoft = false;
+
+  const lines = [
+    ["MOMO • BARISTA", "\"Welcome to Cozy Frost! All 60 Retina UI widgets, 20 tactile SFX, 48kHz WAV/OGG loops & 1.8kHz Dialogue Soft ducking layers are ready to test right here! Scroll down to unlock the complete 89-asset Pro v1.1 Commercial Kit (40% OFF $2.99)!\""],
+    ["MOMO • BARISTA", "\"Every BGM ships in 48kHz 16-bit Lossless .WAV + zero-gap .OGG + .MP3, PLUS phase-locked Dialogue Soft layers & drop-in Ren'Py / Godot 4 / Unity templates!\""],
+    ["HANA • DEV", "\"Unlock all 60 UI PNGs, 48kHz WAV/OGG stems & Ren'Py 8 / Godot 4 templates in Pro v1.1, or commission custom UI & adaptive audio for your Steam/Mobile game → a3152557994@gmail.com!\""]
+  ];
+
+  function playSfx(file) {
+    const a = new Audio(SFX_BASE + file);
+    a.volume = 0.85;
+    a.play().catch(()=>{});
+  }
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._tm);
+    t._tm = setTimeout(()=>t.classList.remove("show"), 1900);
+  }
+  function syncLayer(soft) {
+    isSoft = soft;
+    const curT = bgm.currentTime || 0;
+    const paused = bgm.paused;
+    bgm.src = getBgmUrl(bgmIdx, isSoft);
+    bgm.loop = true;
+    bgm.addEventListener("loadedmetadata", function once() {
+      bgm.removeEventListener("loadedmetadata", once);
+      if (curT > 0 && curT < bgm.duration) bgm.currentTime = curT;
+      if (!paused) bgm.play().catch(()=>{});
+    });
+    if (!paused) bgm.play().catch(()=>{});
+    const pill = document.getElementById("duckPill");
+    pill.classList.toggle("active", isSoft);
+    pill.textContent = isSoft ? "🎧 Dialogue Soft: ON" : "🎧 Dialogue Soft: OFF";
+  }
+  function toggleDuck() {
+    playSfx("05_ui_toggle_on.wav");
+    autoSoft = false;
+    if (bgm.paused) bgm.play().catch(()=>{});
+    syncLayer(!isSoft);
+    showToast(isSoft ? "🎧 1.8kHz Dialogue Soft Layer Active" : "🎵 Full Main BGM Layer Restored");
+  }
+  function nextLine() {
+    playSfx(chkOn ? "12_ui_dialogue_advance.wav" : "01_ui_pop_soft.wav");
+    lineIdx = (lineIdx + 1) % lines.length;
+    document.getElementById("speaker").textContent = lines[lineIdx][0];
+    document.getElementById("dlgText").textContent = lines[lineIdx][1];
+  }
+  function cycleBgm() {
+    playSfx("03_ui_confirm_chime.wav");
+    if (!bgm.paused) bgmIdx = (bgmIdx + 1) % BGMS.length;
+    bgm.src = getBgmUrl(bgmIdx, isSoft);
+    bgm.loop = true;
+    bgm.play().catch(()=>{});
+    showToast("🎵 Playing: " + BGMS[bgmIdx].name);
+  }
+  function switchScene(idx) {
+    playSfx("09_ui_page_flip.wav");
+    const bgs = [
+      "CozyFrost_Pro/Backgrounds/bg_rainy_cafe_1080p.jpg",
+      "CozyFrost_Pro/Backgrounds/bg_sakura_sunset_1080p.jpg"
+    ];
+    document.body.style.backgroundImage = `url('${bgs[idx]}')`;
+    bgmIdx = idx === 0 ? 0 : 2;
+    bgm.src = getBgmUrl(bgmIdx, isSoft);
+    bgm.loop = true;
+    bgm.play().catch(()=>{});
+    showToast(idx === 0 ? "☕ Rainy Matcha Café" : "🌸 Sakura Sunset Veranda");
+  }
+  function openModal(id) {
+    playSfx(id === "invModal" ? "14_ui_inventory_open.wav" : "01_ui_pop_soft.wav");
+    document.getElementById(id).classList.add("open");
+    if (!bgm.paused && !isSoft) { autoSoft = true; syncLayer(true); }
+  }
+  function closeModals() {
+    playSfx("04_ui_cancel_soft.wav");
+    document.querySelectorAll(".modal-bg").forEach(m => m.classList.remove("open"));
+    if (autoSoft) { autoSoft = false; syncLayer(false); }
+  }
+  function saveGame() { playSfx("13_ui_save_sparkle.wav"); showToast("✨ Game Progress Saved!"); }
+  function collectCoin() {
+    playSfx("16_ui_coin_collect.wav");
+    coins += 10;
+    document.getElementById("coinCount").textContent = "🪙 " + coins;
+  }
+  function setVol(v) { bgm.volume = v / 100; playSfx("07_ui_slider_tick.wav"); }
+  function flipToggle() {
+    togOn = !togOn;
+    playSfx(togOn ? "05_ui_toggle_on.wav" : "06_ui_toggle_off.wav");
+    document.getElementById("togImg").src = "CozyFrost_Pro/UI/Controls/" + (togOn ? "toggle_on.png" : "toggle_off.png");
+  }
+  function flipCheck() {
+    chkOn = !chkOn;
+    playSfx("08_ui_checkbox_pop.wav");
+    document.getElementById("chkImg").src = "CozyFrost_Pro/UI/Controls/" + (chkOn ? "checkbox_checked.png" : "checkbox_unchecked.png");
+  }
+  function selectSlot(el, name) {
+    playSfx("15_ui_inventory_equip.wav");
+    document.querySelectorAll(".inv-slot").forEach(s => s.classList.remove("selected"));
+    el.classList.add("selected");
+    document.getElementById("slotNote").textContent = "Selected: " + name + " (Equipped!)";
+  }
+</script>
+</body>
+</html>

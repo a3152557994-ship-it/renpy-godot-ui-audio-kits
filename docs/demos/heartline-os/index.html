@@ -1,44 +1,152 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>HEARTLINE OS — Ren'Py Smartphone Chat &amp; UI Live Preview</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>HEARTLINE OS — Interactive UI &amp; Adaptive Audio Live Preview</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{min-height:100dvh;background:#191220 url("assets/Backgrounds/bg_scene_01_1080p.jpg") center/cover fixed;color:#4a334d;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
-.btn{height:48px;padding:0 20px;border:none;cursor:pointer;font-weight:700;color:#4a334d;background:url("assets/UI/Buttons/btn_strawberry_normal.png") center/100% 100%}
-.btn:hover{background-image:url("assets/UI/Buttons/btn_strawberry_hover.png")}
-.phone{width:min(420px,94vw);margin:auto;background:rgba(255,248,252,0.95);border:3px solid #e85d88;border-radius:24px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,0.35)}
-.msg{padding:10px 14px;border-radius:16px;margin:8px 0;font-size:14px;line-height:1.4;max-width:86%}
-.them{background:rgba(78,164,232,0.18);border:1.5px solid #4ea4e8}
-.me{background:rgba(232,93,136,0.20);border:1.5px solid #e85d88;margin-left:auto;text-align:right}
-.reply{width:100%;margin-top:8px;height:44px;border:none;cursor:pointer;font-weight:700;color:#4a334d;background:url("assets/UI/Buttons/btn_strawberry_normal.png") center/100% 100%}
-.reply:hover{background-image:url("assets/UI/Buttons/btn_strawberry_hover.png")}
-</style></head><body>
-<div class="bar">
-  <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="../../index.html">&larr; All Kits</a>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn" id="duckBtn" onclick="toggleDuck()">🎧 1.8kHz Ducking: OFF</button>
-    <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;color:#b82858" href="https://a3152557994-ship-it.itch.io/heartline-os-renpy-phone-vn-ui-kit" target="_blank">Get Pro (40% OFF $2.99)</a>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100dvh;
+    background: #121218 url("HeartlineOS_Pro/Backgrounds/bg_scene_01_1080p.jpg") no-repeat center / cover fixed;
+    color: #4a334d;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 14px 16px 12px; transition: background-image 0.4s ease;
+  }
+  .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .hud-pill {
+    background: url("HeartlineOS_Pro/UI/Panels/cozy_hud_pill.png") no-repeat center / 100% 100%;
+    padding: 12px 24px; font-weight: 800; font-size: 14px; color: #4a334d;
+  }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill-btn {
+    height: 42px; padding: 0 15px; border-radius: 10px; border: 2px solid #e85d88;
+    background: rgba(15,15,24,0.82); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .pill-btn.active { background: #e85d88; color: #111; }
+  .choices { display: flex; flex-direction: column; gap: 10px; width: min(520px, 94vw); margin: auto; padding: 10px 0; }
+  .ch-btn {
+    min-height: 54px; border: none; cursor: pointer; padding: 10px 24px;
+    background: url("HeartlineOS_Pro/UI/Panels/vn_choice_normal.png") no-repeat center / 100% 100%;
+    color: #4a334d; font-weight: 700; font-size: 15px; transition: transform 0.12s ease;
+  }
+  .ch-btn:hover { background-image: url("HeartlineOS_Pro/UI/Panels/vn_choice_hover.png"); transform: translateY(-2px); }
+  .dlg-wrap { width: min(920px, 96vw); margin: 0 auto; position: relative; padding-top: 26px; cursor: pointer; }
+  .nameplate {
+    position: absolute; top: 0; left: 26px; min-width: 240px; height: 44px; padding: 0 20px;
+    background: url("HeartlineOS_Pro/UI/Panels/vn_nameplate_tag.png") no-repeat center / 100% 100%;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #4a334d;
+  }
+  .dlg-box {
+    min-height: 150px; padding: 34px 36px 24px;
+    background: url("HeartlineOS_Pro/UI/Panels/vn_dialogue_box.png") no-repeat center / 100% 100%;
+    font-size: 16px; line-height: 1.5; font-weight: 600;
+  }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: none;
+    align-items: center; justify-content: center; z-index: 50; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-win {
+    width: min(560px, 95vw); padding: 28px;
+    background: url("HeartlineOS_Pro/UI/Panels/modal_settings_window.png") no-repeat center / 100% 100%;
+    text-align: center; color: #4a334d;
+  }
+  .slot-row { display: flex; gap: 10px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
+  .slot {
+    width: 72px; height: 72px; padding: 12px; cursor: pointer;
+    background: url("HeartlineOS_Pro/UI/Panels/inventory_slot_normal.png") no-repeat center / 100% 100%;
+  }
+  .slot.sel { background-image: url("HeartlineOS_Pro/UI/Panels/inventory_slot_selected.png"); }
+  .slot img { width: 100%; height: 100%; object-fit: contain; }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="hud-pill" id="hudTxt">📱 REN • ♥ 88%</div>
+    <div class="top-actions">
+      <button class="pill-btn" onclick="cycleBgm()">🎵 Switch BGM Loop</button>
+      <button class="pill-btn" id="duckBtn" onclick="toggleDuck()">🎧 1.8kHz Ducking: OFF</button>
+      <button class="pill-btn" onclick="openModal()">🗂️ Open Modal</button>
+    </div>
   </div>
-</div>
-<div class="phone">
-  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #f2cad8;padding-bottom:8px;margin-bottom:8px">
-    <div><b>REN • ARCHITECTURE SENPAI</b><div style="font-size:12px;color:#e85d88">Online • Rooftop</div></div>
-    <b id="aff" style="color:#e85d88">♥ 84%</b>
+
+  <div class="choices">
+    <button class="ch-btn" onclick="openModal()">📱 Open Smartphone Messenger (3 New Texts!)</button>
+    <button class="ch-btn" onclick="nextLine()">💖 Send Sticker & Boost Affection +10</button>
+    <button class="ch-btn" onclick="switchScene()">🌸 Switch Sunset Rooftop / Sky Date Scene</button>
   </div>
-  <div id="log">
-    <div class="msg them"><b>REN:</b> Rooftop sunset looks unreal right now 🌸 Still at the studio?</div>
+
+  <div class="dlg-wrap" onclick="nextLine()">
+    <div class="nameplate">REN • ARCHITECTURE SENPAI</div>
+    <div class="dlg-box" id="dlgTxt">"Just sent you a text on Heartline OS! Tap 'Open Smartphone Chat' above to test the live SMS bubbles, affection meter & sweet chimes!"</div>
   </div>
-  <button class="reply" onclick="sendReply('Bringing strawberry sodas! (+6 ♥)',6)">💬 Reply: "Bringing strawberry sodas! (+6 ♥)"</button>
-  <button class="reply" onclick="sendReply('Be up in 3 minutes! (+4 ♥)',4)">💬 Reply: "Be up in 3 minutes! (+4 ♥)"</button>
-</div>
-<div style="width:min(860px,96vw);margin:0 auto;padding:18px 26px;background:url('assets/UI/Panels/vn_dialogue_box.png') center/100% 100%;font-size:14px;font-weight:600">
-  100% Zero Generative AI — ships with scrollable Ren'Py 8 <code>heartline_phone_chat</code>, Social Post &amp; Affection Toast code!
-</div>
+
+  <div class="modal-bg" id="modalBg" onclick="closeModal()">
+    <div class="modal-win" onclick="event.stopPropagation()">
+      <h3 style="margin-bottom:8px;">HEARTLINE OS // SMARTPHONE MESSENGER</h3>
+      <p style="font-size:13px;opacity:0.9;">BGM automatically crossfaded to its <b>0.00ms 1.8kHz Dialogue_Soft stem</b> for clean reading!</p>
+      
+        <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0;text-align:left;">
+          <div style="align-self:flex-start;background:rgba(78,164,232,0.18);border:2px solid #4ea4e8;padding:8px 14px;border-radius:16px;max-width:82%;"><b>REN:</b> Hey! Are you still at the studio? Rooftop sunset looks amazing right now 🌸</div>
+          <div style="align-self:flex-end;background:rgba(234,98,142,0.22);border:2px solid #ea628e;padding:8px 14px;border-radius:16px;max-width:82%;"><b>YOU:</b> Grabbing two cherry sodas, be right up! 💖</div>
+        </div>
+      <div class="slot-row">
+        <div class="slot sel" onclick="pickSlot(this, 0)"><img src="HeartlineOS_Pro/UI/Icons/icon_heart.png" /></div>
+        <div class="slot" onclick="pickSlot(this, 1)"><img src="HeartlineOS_Pro/UI/Icons/icon_chat.png" /></div>
+        <div class="slot" onclick="pickSlot(this, 2)"><img src="HeartlineOS_Pro/UI/Icons/icon_phone.png" /></div>
+        <div class="slot" onclick="pickSlot(this, 3)"><img src="HeartlineOS_Pro/UI/Icons/icon_star.png" /></div>
+      </div>
+      <button class="pill-btn active" onclick="closeModal()">Close Window [ESC]</button>
+    </div>
+  </div>
+
 <script>
-const probe=document.createElement("audio"),canOgg=!!(probe.canPlayType&&probe.canPlayType('audio/ogg;codecs="vorbis"').replace(/no/,""));
-const bgm=new Audio();bgm.loop=true;bgm.volume=0.75;let soft=false,a=84;
-function sfx(f){try{const x=new Audio("assets/Audio/SFX/"+f);x.volume=0.88;x.play().catch(()=>{})}catch{}}
-function setSrc(d){const t=bgm.currentTime||0,p=bgm.paused;bgm.src=(d&&canOgg)?"assets/Audio/BGM_Dialogue_Layers/01_Rooftop_Bell_Sunset_Dialogue_Soft_Loop.ogg":"assets/Audio/BGM/01_Rooftop_Bell_Sunset_Loop.mp3";bgm.onloadedmetadata=()=>{try{bgm.currentTime=t%(bgm.duration||1)}catch{};if(!p)bgm.play().catch(()=>{})};if(p)bgm.play().catch(()=>{})}
-function sendReply(txt,dv){sfx("01_bubble_pop_soft.wav");if(bgm.paused)setSrc(soft);const d=document.createElement("div");d.className="msg me";d.innerHTML="<b>YOU:</b> "+txt;document.getElementById("log").appendChild(d);a=Math.min(100,a+dv);document.getElementById("aff").textContent="♥ "+a+"%";setTimeout(()=>sfx("03_heart_confirm.wav"),220)}
-function toggleDuck(){soft=!soft;document.getElementById("duckBtn").textContent="🎧 1.8kHz Ducking: "+(soft?"ON":"OFF");sfx("05_switch_on_bright.wav");setSrc(soft)}
-</script></body></html>
+  const SFX = "HeartlineOS_Pro/Audio/SFX/";
+  const probe = document.createElement("audio");
+  const canOgg = !!(probe.canPlayType && probe.canPlayType('audio/ogg; codecs="vorbis"').replace(/no/, ""));
+  const ext = canOgg ? ".ogg" : ".mp3";
+  const STEMS = ['01_Rooftop_Bell_Sunset', '02_LateNight_Texting_Rhodes', '03_Cherry_Soda_Date'];
+  const LINES = ['"Just sent you a text on Heartline OS! Tap \'Open Smartphone Chat\' above to test the live SMS bubbles, affection meter & sweet chimes!"', '"Ships with a real Ren\'Py 8 `call screen heartline_phone_chat(...)` scrollable phone messenger + 60 2x Retina UI PNGs!"', '"100% Zero Generative AI — pure vector UI & warm Rhodes DSP loops with 0.00ms 1.8kHz Dialogue Ducking!"'];
+  let idx = 0, lineIdx = 0, soft = false, autoSoft = false, sc = 0;
+  const bgm = new Audio(); bgm.loop = true; bgm.volume = 0.76;
+
+  function urlFor(i, s) {
+    return s && canOgg
+      ? "HeartlineOS_Pro/Audio/BGM_Dialogue_Layers/" + STEMS[i] + "_Dialogue_Soft_Loop.ogg"
+      : "HeartlineOS_Pro/Audio/BGM/" + STEMS[i] + "_Loop" + ext;
+  }
+  bgm.src = urlFor(0, false);
+
+  function sfx(f) { const a = new Audio(SFX + f); a.volume = 0.82; a.play().catch(()=>{}); }
+  document.querySelectorAll("button").forEach(b => b.addEventListener("mouseenter", () => sfx("02_glass_hover_tap.wav")));
+
+  function syncDuck(s) {
+    soft = s;
+    const t = bgm.currentTime || 0, p = bgm.paused;
+    bgm.src = urlFor(idx, soft); bgm.loop = true;
+    bgm.addEventListener("loadedmetadata", function once() {
+      bgm.removeEventListener("loadedmetadata", once);
+      if (t > 0 && t < bgm.duration) bgm.currentTime = t;
+      if (!p) bgm.play().catch(()=>{});
+    });
+    if (!p) bgm.play().catch(()=>{});
+    const b = document.getElementById("duckBtn");
+    b.classList.toggle("active", soft);
+    b.textContent = soft ? "🎧 1.8kHz Ducking: ON" : "🎧 1.8kHz Ducking: OFF";
+  }
+  function toggleDuck() { sfx("05_switch_on_bright.wav"); autoSoft = false; if (bgm.paused) bgm.play().catch(()=>{}); syncDuck(!soft); }
+  function cycleBgm() { sfx("03_heart_confirm.wav"); if (!bgm.paused) idx = (idx + 1) % STEMS.length; bgm.src = urlFor(idx, soft); bgm.play().catch(()=>{}); }
+  function nextLine() { sfx("12_msg_send_swoosh.wav"); if (bgm.paused) bgm.play().catch(()=>{}); lineIdx = (lineIdx + 1) % LINES.length; document.getElementById("dlgTxt").textContent = LINES[lineIdx]; }
+  function switchScene() {
+    sfx("09_notebook_flip.wav"); sc = 1 - sc;
+    document.body.style.backgroundImage = `url('HeartlineOS_Pro/Backgrounds/bg_scene_0${sc+1}_1080p.jpg')`;
+    idx = sc === 0 ? 0 : 2; bgm.src = urlFor(idx, soft); bgm.play().catch(()=>{});
+  }
+  function openModal() { sfx("14_phone_unlock.wav"); if (bgm.paused) bgm.play().catch(()=>{}); document.getElementById("modalBg").classList.add("open"); if (!soft) { autoSoft = true; syncDuck(true); } }
+  function closeModal() { sfx("04_swipe_cancel.wav"); document.getElementById("modalBg").classList.remove("open"); if (autoSoft) { autoSoft = false; syncDuck(false); } }
+  function pickSlot(el) { sfx("15_charm_equip.wav"); document.querySelectorAll(".slot").forEach(x=>x.classList.remove("sel")); el.classList.add("sel"); }
+</script>
+</body>
+</html>

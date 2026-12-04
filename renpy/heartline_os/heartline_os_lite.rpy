@@ -1,14 +1,14 @@
 # ==============================================================================
 # HEARTLINE OS v1.0 — 100% Zero-AI Drop-In Ren'Py 8 GUI & Adaptive Audio Kit
-# Usage: Drop `HeartlineOS_Lite_Free/` + this `.rpy` file into your project's `game/` folder!
+# Usage: Drop `HeartlineOS_Pro/` + this `.rpy` file into your project's `game/` folder!
 # ==============================================================================
 
 init -2 python:
     renpy.music.register_channel("heartlineos_duck", mixer="music", loop=True, tight=True)
 
     def heartlineos_play_bgm(stem_name="01_Rooftop_Bell_Sunset", fadein=0.4):
-        main_ogg = "HeartlineOS_Lite_Free/Audio/BGM/{}_Loop.ogg".format(stem_name)
-        duck_ogg = "HeartlineOS_Lite_Free/Audio/BGM_Dialogue_Layers/{}_Dialogue_Soft_Loop.ogg".format(stem_name)
+        main_ogg = "HeartlineOS_Pro/Audio/BGM/{}_Loop.ogg".format(stem_name)
+        duck_ogg = "HeartlineOS_Pro/Audio/BGM_Dialogue_Layers/{}_Dialogue_Soft_Loop.ogg".format(stem_name)
         renpy.music.play(main_ogg, channel="music", loop=True, fadein=fadein, synchro_start=True)
         renpy.music.play(duck_ogg, channel="heartlineos_duck", loop=True, fadein=fadein, synchro_start=True)
         renpy.music.set_volume(1.0, delay=0.0, channel="music")
@@ -20,15 +20,15 @@ init -2 python:
 
 init offset = 2
 
-define config.main_menu_music = "HeartlineOS_Lite_Free/Audio/BGM/01_Rooftop_Bell_Sunset_Loop.ogg"
+define config.main_menu_music = "HeartlineOS_Pro/Audio/BGM/01_Rooftop_Bell_Sunset_Loop.ogg"
 
 style window:
-    background Frame("HeartlineOS_Lite_Free/UI/Panels/vn_dialogue_box.png", 48, 48, 48, 48)
+    background Frame("HeartlineOS_Pro/UI/Panels/vn_dialogue_box.png", 48, 48, 48, 48)
     padding (62, 44, 62, 44)
     ysize 260
 
 style say_window is window:
-    background Frame("HeartlineOS_Lite_Free/UI/Panels/vn_dialogue_box.png", 48, 48, 48, 48)
+    background Frame("HeartlineOS_Pro/UI/Panels/vn_dialogue_box.png", 48, 48, 48, 48)
     padding (62, 44, 62, 44)
     ysize 260
 
@@ -42,36 +42,36 @@ style say_label:
     color "#e85d88"
 
 style namebox:
-    background Frame("HeartlineOS_Lite_Free/UI/Panels/vn_nameplate_tag.png", 34, 18, 34, 18)
+    background Frame("HeartlineOS_Pro/UI/Panels/vn_nameplate_tag.png", 34, 18, 34, 18)
     padding (26, 10, 26, 10)
 
 style choice_button:
-    idle_background Frame("HeartlineOS_Lite_Free/UI/Panels/vn_choice_normal.png", 44, 28, 44, 28)
-    hover_background Frame("HeartlineOS_Lite_Free/UI/Panels/vn_choice_hover.png", 44, 28, 44, 28)
+    idle_background Frame("HeartlineOS_Pro/UI/Panels/vn_choice_normal.png", 44, 28, 44, 28)
+    hover_background Frame("HeartlineOS_Pro/UI/Panels/vn_choice_hover.png", 44, 28, 44, 28)
     padding (36, 18, 36, 18)
     xsize 780
-    hover_sound "HeartlineOS_Lite_Free/Audio/SFX/02_glass_hover_tap.wav"
-    activate_sound "HeartlineOS_Lite_Free/Audio/SFX/01_bubble_pop_soft.wav"
+    hover_sound "HeartlineOS_Pro/Audio/SFX/02_glass_hover_tap.wav"
+    activate_sound "HeartlineOS_Pro/Audio/SFX/01_bubble_pop_soft.wav"
 
 style choice_button_text:
     idle_color "#4a334d"
     hover_color "#e85d88"
 
 style button:
-    idle_background Frame("HeartlineOS_Lite_Free/UI/Buttons/btn_strawberry_normal.png", 44, 34, 44, 34)
-    hover_background Frame("HeartlineOS_Lite_Free/UI/Buttons/btn_strawberry_hover.png", 44, 34, 44, 34)
-    selected_background Frame("HeartlineOS_Lite_Free/UI/Buttons/btn_strawberry_pressed.png", 44, 34, 44, 34)
-    insensitive_background Frame("HeartlineOS_Lite_Free/UI/Buttons/btn_strawberry_disabled.png", 44, 34, 44, 34)
+    idle_background Frame("HeartlineOS_Pro/UI/Buttons/btn_strawberry_normal.png", 44, 34, 44, 34)
+    hover_background Frame("HeartlineOS_Pro/UI/Buttons/btn_strawberry_hover.png", 44, 34, 44, 34)
+    selected_background Frame("HeartlineOS_Pro/UI/Buttons/btn_strawberry_pressed.png", 44, 34, 44, 34)
+    insensitive_background Frame("HeartlineOS_Pro/UI/Buttons/btn_strawberry_disabled.png", 44, 34, 44, 34)
     padding (30, 14, 30, 14)
-    hover_sound "HeartlineOS_Lite_Free/Audio/SFX/02_glass_hover_tap.wav"
-    activate_sound "HeartlineOS_Lite_Free/Audio/SFX/01_bubble_pop_soft.wav"
+    hover_sound "HeartlineOS_Pro/Audio/SFX/02_glass_hover_tap.wav"
+    activate_sound "HeartlineOS_Pro/Audio/SFX/01_bubble_pop_soft.wav"
 
 style slider:
     ysize 36
-    left_bar Frame("HeartlineOS_Lite_Free/UI/Controls/slider_fill_strawberry.png", 16, 10, 16, 10)
-    right_bar Frame("HeartlineOS_Lite_Free/UI/Controls/slider_track.png", 16, 10, 16, 10)
-    thumb "HeartlineOS_Lite_Free/UI/Controls/slider_knob.png"
-    hover_sound "HeartlineOS_Lite_Free/Audio/SFX/07_dial_tick_sweet.wav"
+    left_bar Frame("HeartlineOS_Pro/UI/Controls/slider_fill_strawberry.png", 16, 10, 16, 10)
+    right_bar Frame("HeartlineOS_Pro/UI/Controls/slider_track.png", 16, 10, 16, 10)
+    thumb "HeartlineOS_Pro/UI/Controls/slider_knob.png"
+    hover_sound "HeartlineOS_Pro/Audio/SFX/07_dial_tick_sweet.wav"
 
 # ==============================================================================
 # HEARTLINE OS — Complete Interactive Smartphone Messenger, Reply Choices,
@@ -98,7 +98,7 @@ screen heartline_phone_chat(contact_name="REN", status_text="Online", affection=
         yalign 0.5
         xsize 540
         ysize 900
-        background Frame("HeartlineOS_Lite_Free/UI/Panels/modal_settings_window.png", 48, 96, 48, 48)
+        background Frame("HeartlineOS_Pro/UI/Panels/modal_settings_window.png", 48, 96, 48, 48)
         padding (34, 28, 34, 28)
         vbox:
             spacing 12
@@ -125,7 +125,7 @@ screen heartline_phone_chat(contact_name="REN", status_text="Online", affection=
                             xalign (1.0 if sender == "me" else 0.0)
                             xmaximum 390
                             background Frame(
-                                "HeartlineOS_Lite_Free/UI/Buttons/btn_strawberry_hover.png" if sender == "me" else "HeartlineOS_Lite_Free/UI/Buttons/btn_skysoda_normal.png",
+                                "HeartlineOS_Pro/UI/Buttons/btn_strawberry_hover.png" if sender == "me" else "HeartlineOS_Pro/UI/Buttons/btn_skysoda_normal.png",
                                 36, 28, 36, 28
                             )
                             padding (22, 14, 22, 14)
@@ -137,12 +137,12 @@ screen heartline_phone_chat(contact_name="REN", status_text="Online", affection=
                     for r_label, r_val in reply_choices:
                         textbutton r_label:
                             xfill True
-                            activate_sound "HeartlineOS_Lite_Free/Audio/SFX/12_msg_send_swoosh.wav"
+                            activate_sound "HeartlineOS_Pro/Audio/SFX/12_msg_send_swoosh.wav"
                             action Return(r_val)
             else:
                 textbutton "Close Phone":
                     xalign 0.5
-                    activate_sound "HeartlineOS_Lite_Free/Audio/SFX/04_swipe_cancel.wav"
+                    activate_sound "HeartlineOS_Pro/Audio/SFX/04_swipe_cancel.wav"
                     action Return(None)
 
 screen heartline_social_post(author="Ren_Arch", subtitle="2 mins ago • Campus Rooftop", caption="Golden hour sodas before studio critique.", likes=128):
@@ -154,19 +154,19 @@ screen heartline_social_post(author="Ren_Arch", subtitle="2 mins ago • Campus 
         xalign 0.5
         yalign 0.5
         xsize 560
-        background Frame("HeartlineOS_Lite_Free/UI/Panels/modal_settings_window.png", 48, 96, 48, 48)
+        background Frame("HeartlineOS_Pro/UI/Panels/modal_settings_window.png", 48, 96, 48, 48)
         padding (36, 30, 36, 30)
         vbox:
             spacing 14
             xfill True
             text "@[author]" color "#4a334d" size 24 bold True
             text "[subtitle]" color "#8c6d91" size 15
-            add "HeartlineOS_Lite_Free/Backgrounds/bg_scene_01_1080p.jpg" size (488, 274)
+            add "HeartlineOS_Pro/Backgrounds/bg_scene_01_1080p.jpg" size (488, 274)
             text "[caption]" color "#4a334d" size 19
             hbox:
                 spacing 16
                 textbutton ("♥ Liked ({})".format(likes + 1) if liked else "♡ Like ({})".format(likes)):
-                    activate_sound "HeartlineOS_Lite_Free/Audio/SFX/08_sticker_pop.wav"
+                    activate_sound "HeartlineOS_Pro/Audio/SFX/08_sticker_pop.wav"
                     action ToggleScreenVariable("liked")
                 textbutton "Done":
                     xalign 1.0
@@ -178,7 +178,7 @@ screen heartline_affection_toast(char_name="REN", delta="+5 ♥"):
     frame:
         xalign 0.5
         ypos 32
-        background Frame("HeartlineOS_Lite_Free/UI/Panels/toast_banner.png", 36, 24, 36, 24)
+        background Frame("HeartlineOS_Pro/UI/Panels/toast_banner.png", 36, 24, 36, 24)
         padding (32, 14, 32, 14)
         text "[char_name] Affection [delta]" color "#4a334d" size 21 bold True
 

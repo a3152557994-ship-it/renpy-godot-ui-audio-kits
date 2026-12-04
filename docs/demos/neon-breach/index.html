@@ -1,33 +1,407 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>NEON BREACH — Cyberpunk Terminal UI &amp; Audio Preview</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>NEON BREACH // Live Interactive Preview Cyberpunk Main Menu, UI &amp; Adaptive Loop Audio Kit — Live Demo</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-body{min-height:100dvh;background:#050910 url("assets/Backgrounds/cyber_menu_static_1080p.png") center/cover fixed;color:#dffaff;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
-.cbtn{width:min(320px,88vw);height:58px;padding-left:24px;border:none;cursor:pointer;display:flex;align-items:center;font-weight:700;letter-spacing:1.4px;color:#dffaff;background:url("assets/UI/Buttons/btn_normal.png") center/100% 100%;text-decoration:none}
-.cbtn:hover{background-image:url("assets/UI/Buttons/btn_hover.png");color:#fff}
-.cbtn:active{background-image:url("assets/UI/Buttons/btn_pressed.png")}
-</style></head><body>
-<div class="bar">
-  <a class="cbtn" style="width:170px;height:48px" href="../../index.html">&larr; ALL KITS</a>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="cbtn" style="width:240px;height:48px" id="duckBtn" onclick="toggleDuck()">1.8kHz DUCK: OFF</button>
-    <a class="cbtn" style="width:260px;height:48px;color:#ffb41e" href="https://a3152557994-ship-it.itch.io/neon-breach-cyberpunk-ui-audio-kit" target="_blank">PRO PACK (40% OFF $2.99)</a>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: #050910;
+    color: #e2fbff;
+    font-family: "DIN Alternate", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100dvh;
+    width: 100vw;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    filter: contrast(1.06) saturate(1.08);
+  }
+  .vignette {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(4,8,15,0.90) 0%, rgba(4,8,15,0.52) 50%, rgba(4,8,15,0.28) 100%),
+                radial-gradient(circle at 70% 45%, transparent 35%, rgba(2,5,10,0.78) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .scanlines {
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom, rgba(0,245,255,0.025) 0px, rgba(0,245,255,0.025) 1px, transparent 2px, transparent 4px);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .hud-top {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 5;
+    transition: opacity 0.25s ease;
+  }
+  .hud-top img { width: 290px; max-width: 48vw; height: auto; filter: drop-shadow(0 6px 18px rgba(0,240,255,0.25)); }
+  .menu-col {
+    position: relative;
+    z-index: 5;
+    padding: 72px 24px 16px 6vw;
+    max-width: 540px;
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+  .sys-tag {
+    color: #00f0ff;
+    font-size: 12px;
+    letter-spacing: 2.6px;
+    margin-bottom: 8px;
+    opacity: 0.95;
+  }
+  h1.game-title {
+    font-size: clamp(38px, 7vw, 62px);
+    line-height: 0.98;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 0 28px rgba(0, 240, 255, 0.45);
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    color: #ffb41e;
+    font-size: clamp(12px, 2.8vw, 15px);
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+  }
+  .btn-list { display: flex; flex-direction: column; gap: 10px; }
+  .cyber-btn {
+    position: relative;
+    width: min(350px, 88vw);
+    height: 64px;
+    background: url("Package/UI/Buttons/btn_normal.png") no-repeat center / 100% 100%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding-left: 28px;
+    color: #dffaff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    transition: transform 0.12s ease;
+  }
+  .cyber-btn span.code {
+    margin-left: auto;
+    padding-right: 22px;
+    font-size: 11px;
+    color: rgba(0, 240, 255, 0.78);
+    letter-spacing: 1.2px;
+  }
+  .cyber-btn:hover {
+    background-image: url("Package/UI/Buttons/btn_hover.png");
+    transform: translateX(6px);
+    color: #ffffff;
+  }
+  .cyber-btn:active {
+    background-image: url("Package/UI/Buttons/btn_pressed.png");
+    transform: scale(0.98);
+    color: #ffd98e;
+  }
+  .audio-dock {
+    position: fixed;
+    right: 28px;
+    bottom: 68px;
+    z-index: 6;
+    background: rgba(7, 14, 24, 0.88);
+    border: 1px solid rgba(0, 240, 255, 0.48);
+    backdrop-filter: blur(12px);
+    padding: 14px 18px;
+    width: min(390px, 92vw);
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  }
+  .dock-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    color: #00f0ff;
+    margin-bottom: 8px;
+  }
+  .track-btn, .duck-btn {
+    width: 100%;
+    text-align: left;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0,240,255,0.22);
+    color: #cdeff5;
+    padding: 8px 11px;
+    margin-top: 6px;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .track-btn.active {
+    background: rgba(0, 240, 255, 0.2);
+    border-color: #00f0ff;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .duck-btn {
+    margin-top: 10px;
+    border-color: rgba(255, 180, 30, 0.45);
+    color: #ffd98e;
+  }
+  .duck-btn.active {
+    background: rgba(255, 180, 30, 0.22);
+    border-color: #ffb41e;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .commission-bar {
+    position: relative;
+    z-index: 7;
+    background: rgba(5, 11, 20, 0.92);
+    border-top: 1px solid rgba(0, 240, 255, 0.35);
+    padding: 10px 6vw;
+    font-size: 12.5px;
+    color: #c8edf5;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    user-select: text;
+  }
+  .commission-bar a {
+    color: #ffb41e;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(255, 180, 30, 0.65);
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 12, 0.80);
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: min(670px, 95vw);
+    background: rgba(8, 14, 24, 0.97);
+    border: 2px solid #00eeff;
+    box-shadow: 0 0 36px rgba(0, 238, 255, 0.25);
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    user-select: text;
+  }
+  .modal-box h2 { color: #00f0ff; letter-spacing: 1.5px; margin-bottom: 10px; font-size: 20px; }
+  .modal-box p { color: #c8e6ee; line-height: 1.65; font-size: 14px; }
+  .comm-callout {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: rgba(255, 180, 30, 0.10);
+    border-left: 3px solid #ffb41e;
+    color: #ffe8b8;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .comm-callout a { color: #00f0ff; font-weight: 700; text-decoration: underline; }
+  @media (max-width: 820px) {
+    .hud-top { position: relative; top: auto; right: auto; padding: 16px 16px 0; align-self: flex-end; }
+    .hud-top img { width: 220px; max-width: 65vw; }
+    .menu-col { padding: 16px 16px 12px; margin: 0; }
+    .audio-dock { position: relative; right: auto; bottom: auto; margin: 8px 16px 14px; width: calc(100vw - 32px); }
+    .commission-bar { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-video-wrap">
+    <video class="bg-video" autoplay muted loop playsinline poster="Package/Backgrounds/cyber_menu_static_1080p.png">
+      <source src="Package/Backgrounds/cyber_menu_loop_1080p.mp4" type="video/mp4" />
+    </video>
   </div>
-</div>
-<div style="margin:auto 0;display:flex;flex-direction:column;gap:12px">
-  <h1 style="font-size:44px;letter-spacing:3px;text-shadow:0 0 24px rgba(0,240,255,0.5)">NEON BREACH</h1>
-  <button class="cbtn" onmouseenter="sfx('ui_hover_tick.wav')" onclick="sfx('ui_click_confirm.wav');startBgm()">INITIALIZE LOOP + SFX</button>
-  <button class="cbtn" onmouseenter="sfx('ui_hover_tick.wav')" onclick="sfx('ui_click_confirm.wav');toggleDuck()">TOGGLE 1.8kHz VOCAL DUCK</button>
-</div>
-<div style="background:rgba(4,8,16,0.88);border:1.5px solid #00f0ff;padding:14px 18px;border-radius:10px;font-size:13px">
-  NEON BREACH v2.0 ships 1080p animated rain terminal MP4 + 60 2x Retina UI PNGs + 20 Sci-Fi SFX + 3 seamless stems (Ren'Py 8 / Godot 4 / Unity).
-</div>
+  <div class="vignette"></div>
+  <div class="scanlines"></div>
+
+  <div class="hud-top" id="hudTop">
+    <img src="Package/UI/HUD/cyber_status_hud.png" alt="Cyber HUD" />
+  </div>
+
+  <main class="menu-col">
+    <div class="sys-tag">LIVE INTERACTIVE PREVIEW // 60 UI + 24 SFX + 1080p LOOP</div>
+    <h1 class="game-title">NEON BREACH</h1>
+    <div class="subtitle">CYBERPUNK TERMINAL UI &amp; ADAPTIVE LOOP KIT v1.1</div>
+
+    <div class="btn-list">
+      <button class="cyber-btn" onclick="openModal()">KIT SPECS &amp; CUSTOM ORDERS <span class="code">[01]</span></button>
+      <button class="cyber-btn" onclick="cycleTrack()">PLAY / SWITCH BGM <span class="code">[02]</span></button>
+      <button class="cyber-btn" onclick="toggleDucking()">SUBMENU DUCKING <span class="code">[03]</span></button>
+      <button class="cyber-btn" onclick="playAlert()">TEST GLITCH SFX <span class="code">[04]</span></button>
+    </div>
+  </main>
+
+  <aside class="audio-dock">
+    <div class="dock-header">
+      <span>ZERO-GAP .OGG SEAMLESS LOOPS</span>
+      <span id="playState" style="color:#ffb41e;">TAP TRACK ▶</span>
+    </div>
+    <button class="track-btn active" onclick="playBgm(0, this)">
+      <span>01 // NEON RAIN (Main Menu)</span><span>112 BPM</span>
+    </button>
+    <button class="track-btn" onclick="playBgm(1, this)">
+      <span>02 // DATA VAULT (Stealth)</span><span>109 BPM</span>
+    </button>
+    <button class="track-btn" onclick="playBgm(2, this)">
+      <span>03 // OVERCLOCK (Boss Combat)</span><span>135 BPM</span>
+    </button>
+    <button class="duck-btn" id="duckBtn" onclick="toggleDucking()">
+      <span>DIALOGUE / SUBMENU SOFT LAYER</span><span id="duckState">OFF</span>
+    </button>
+  </aside>
+
+  <footer class="commission-bar">
+    <span>🛠️ <strong>Lifetime Commercial License (Ren'Py 8 / Godot 4 / Unity)!</strong> Need matching custom adaptive loops, foley SFX, or full UI skinning tailored to your Steam / Mobile release?</span>
+    <span>Commission a fast-turnaround custom pack → <a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a></span>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div>
+        <h2>NODE_09 // NEON BREACH PRO v2.0 • LIVE PREVIEW</h2>
+        <p>
+          Notice how opening this terminal smoothly crossfaded the BGM into its <strong>1.8kHz Dialogue Soft Layer</strong> so players can read mission text distraction-free!<br/><br/>
+          • <strong>Pro Complete v2.0 (60 Retina UI + 20 WAV SFX + 3 Engines)</strong>: 1080p Loop Video + Full 2x Retina UI Kit + 3 Seamless Loops (48kHz 16-bit .WAV / .OGG / .MP3) + <strong>3 Phase-Locked Dialogue Soft Layers</strong> + 20 Sci-Fi UI SFX + Ren'Py 8 / Godot 4 / Unity Templates + Commercial License.<br/>
+          • <strong>Try Live Before Buying</strong>: Test every widget, SFX &amp; 1.8kHz ducking right here — scroll down for the full v2.0 Pro Bundle!
+        </p>
+        <div class="comm-callout">
+          🛠️ <strong>Lifetime Commercial License (Ren'Py 8 / Godot 4 / Unity)!</strong> Need matching custom adaptive loops, foley SFX, or full UI skinning tailored to your Steam / Mobile release? Commission a fast-turnaround custom pack → <a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a>
+        </div>
+      </div>
+      <button class="cyber-btn" onclick="closeModal()">CLOSE TERMINAL <span class="code">[ESC]</span></button>
+    </div>
+  </div>
+
 <script>
-const probe=document.createElement("audio"),canOgg=!!(probe.canPlayType&&probe.canPlayType('audio/ogg;codecs="vorbis"').replace(/no/,""));
-const bgm=new Audio();bgm.loop=true;bgm.volume=0.75;let soft=false;
-function sfx(f){try{const a=new Audio("assets/Audio/SFX/"+f);a.volume=0.85;a.play().catch(()=>{})}catch{}}
-function setSrc(d){const t=bgm.currentTime||0,p=bgm.paused;bgm.src=(d&&canOgg)?"assets/Audio/BGM_Dialogue_Layers/01_MainMenu_NeonRain_Dialogue_Soft_Loop.ogg":"assets/Audio/BGM/01_MainMenu_NeonRain_Loop"+(canOgg?".ogg":".mp3");bgm.onloadedmetadata=()=>{try{bgm.currentTime=t%(bgm.duration||1)}catch{};if(!p)bgm.play().catch(()=>{})};if(p)bgm.play().catch(()=>{})}
-function startBgm(){setSrc(soft);bgm.play().catch(()=>{})}
-function toggleDuck(){soft=!soft;document.getElementById("duckBtn").textContent="1.8kHz DUCK: "+(soft?"ON":"OFF");setSrc(soft);bgm.play().catch(()=>{})}
-</script></body></html>
+  const sfxHover = new Audio("Package/Audio/SFX/ui_hover_tick.wav");
+  const sfxClick = new Audio("Package/Audio/SFX/ui_click_confirm.wav");
+  const sfxBack  = new Audio("Package/Audio/SFX/ui_back_cancel.wav");
+  const sfxAlert = new Audio("Package/Audio/SFX/ui_glitch_alert.wav");
+
+  const probe = document.createElement("audio");
+  const canOgg = !!(probe.canPlayType && probe.canPlayType('audio/ogg; codecs="vorbis"').replace(/no/, ""));
+  const ext = canOgg ? ".ogg" : ".mp3";
+
+  const trackStems = [
+    "01_MainMenu_NeonRain",
+    "02_Exploration_DataVault",
+    "03_BossCombat_Overclock"
+  ];
+
+  function getTrackUrl(idx, soft) {
+    if (soft && canOgg) {
+      return "Package/Audio/BGM_Dialogue_Layers/" + trackStems[idx] + "_Dialogue_Soft_Loop.ogg";
+    }
+    return "Package/Audio/BGM/" + trackStems[idx] + "_Loop" + ext;
+  }
+
+  const bgm = new Audio();
+  bgm.loop = true;
+  bgm.volume = 0.78;
+  let currentIdx = 0;
+  let isDucked = false;
+  let autoDuckedByModal = false;
+  bgm.src = getTrackUrl(0, false);
+
+  document.querySelectorAll(".cyber-btn, .track-btn, .duck-btn").forEach(btn => {
+    btn.addEventListener("mouseenter", () => {
+      sfxHover.currentTime = 0;
+      sfxHover.volume = 0.45;
+      sfxHover.play().catch(()=>{});
+    });
+  });
+
+  function applyDuckState(soft) {
+    isDucked = soft;
+    const t = bgm.currentTime || 0;
+    const wasPaused = bgm.paused;
+    bgm.src = getTrackUrl(currentIdx, isDucked);
+    bgm.loop = true;
+    bgm.volume = canOgg ? 0.78 : (isDucked ? 0.42 : 0.78);
+    bgm.addEventListener("loadedmetadata", function syncOnce() {
+      bgm.removeEventListener("loadedmetadata", syncOnce);
+      if (t > 0 && t < bgm.duration) bgm.currentTime = t;
+      if (!wasPaused) bgm.play().catch(()=>{});
+    });
+    if (!wasPaused) bgm.play().catch(()=>{});
+    document.getElementById("duckBtn").classList.toggle("active", isDucked);
+    document.getElementById("duckState").textContent = isDucked ? "ACTIVE (1.8kHz)" : "OFF";
+  }
+
+  function playBgm(idx) {
+    sfxClick.currentTime = 0; sfxClick.play().catch(()=>{});
+    currentIdx = idx;
+    bgm.src = getTrackUrl(idx, isDucked);
+    bgm.loop = true;
+    bgm.play().then(() => {
+      document.getElementById("playState").textContent = "PLAYING ●";
+    }).catch(()=>{});
+    document.querySelectorAll(".track-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+  }
+
+  function toggleDucking() {
+    sfxClick.currentTime = 0; sfxClick.play().catch(()=>{});
+    autoDuckedByModal = false;
+    if (bgm.paused) {
+      playBgm(currentIdx);
+    }
+    applyDuckState(!isDucked);
+  }
+
+  function cycleTrack() {
+    const next = bgm.paused ? currentIdx : (currentIdx + 1) % trackStems.length;
+    playBgm(next);
+  }
+
+  function openModal() {
+    sfxClick.currentTime = 0; sfxClick.play().catch(()=>{});
+    document.getElementById("modalBackdrop").classList.add("open");
+    if (!bgm.paused && !isDucked) {
+      autoDuckedByModal = true;
+      applyDuckState(true);
+    }
+  }
+
+  function closeModal() {
+    sfxBack.currentTime = 0; sfxBack.play().catch(()=>{});
+    document.getElementById("modalBackdrop").classList.remove("open");
+    if (autoDuckedByModal) {
+      autoDuckedByModal = false;
+      applyDuckState(false);
+    }
+  }
+
+  function playAlert() {
+    sfxAlert.currentTime = 0; sfxAlert.play().catch(()=>{});
+  }
+</script>
+</body>
+</html>

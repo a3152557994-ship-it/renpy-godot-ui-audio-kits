@@ -1,52 +1,62 @@
-# Ren'Py 8 & Godot 4 UI + Adaptive 1.8kHz Audio Starter Kits 🎮
+# Ren'Py 8 & Godot 4 UI + Adaptive 1.8kHz Audio Kits (Pure MIT Code + Live Previews) 🎮
 
-> **No-Download Browser Live Playgrounds (Mobile + Desktop)**: 👉 **[Try All 3 Kits Live on GitHub Pages](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/)**
+> **No-Download Interactive Browser Previews (Mobile + Desktop)**: 👉 **[Test All 4 Kits Live on GitHub Pages](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/)**
+> **Winter Sale LIVE (`-40% OFF` `$2.99` Each / `$9.99` All-4 Bundle — Ends Dec 18)**: 🔥 **[Unlock All 4 Studio Packs on itch.io](https://itch.io/s/229641/winter-40-off-sale-999-4-kit-studio-bundle)**
 
-Stop letting default gray engine placeholder buttons ruin months of hard work on your visual novel, otome, or indie RPG! This open-source repository gives you **MIT-licensed starter templates, a crash-free Ren'Py 8 Phone SMS Chat screen, and a Godot 4 `AdaptiveAudioDucking` addon** ready to drop into your game in under 5 minutes.
+This open-source **MIT-licensed code repository** provides drop-in **Ren'Py 8 GUI & interactive screen scripts** plus a **Godot 4 `AdaptiveAudioDucking` addon + UI theme templates** for our 4 commercial UI & Adaptive Audio starter packs. Test every button state, SFX, and **0.00ms 1.8kHz dialogue-ducking** BGM crossfade directly in your browser before grabbing the full retina PNG + lossless 48kHz WAV packs on [`honghongstudio.itch.io`](https://honghongstudio.itch.io)!
 
 ---
-
-## 🔥 Live Kits & Before/After Previews
 
 ### 1. HEARTLINE OS — Ren'Py Phone Chat, Social Feed & Romance VN Kit (100% Zero AI)
-![HEARTLINE OS Before vs After](docs/assets/heartline-os-before-after.png)
-- **Live Browser Demo**: [Play HEARTLINE OS Live](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/demos/heartline-os/)
-- **Full 89-Asset Pro Pack (40% OFF $2.99 + Free Demo)**: [Get HEARTLINE OS on itch.io](https://a3152557994-ship-it.itch.io/heartline-os-renpy-phone-vn-ui-kit)
+- **Live Browser Preview**: [Play HEARTLINE OS Demo](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/demos/heartline-os/)
+- **Full 104-File Pro Pack (`40% OFF $2.99`)**: [Get HEARTLINE OS on itch.io](https://honghongstudio.itch.io/heartline-os-renpy-phone-vn-ui-kit)
+- **Pure MIT Code**: [`renpy/heartline_os/heartline_os_lite.rpy`](renpy/heartline_os/heartline_os_lite.rpy) + [`addons/honghong_adaptive_audio_ui/heartline_os_theme_template.tres`](addons/honghong_adaptive_audio_ui/heartline_os_theme_template.tres)
+- **Includes**: Working scrollable SMS messenger (`heartline_phone_chat`), Social Post card (`heartline_social_post`), Affection Toast, 60 pure-vector 2x UI PNGs (Strawberry Milk, Sky Soda, Lavender Glass), 20 phone/romance WAV SFX, and 3 Rhodes Lo-Fi loops + 1.8kHz stems.
 
-### 2. COZY FROST v1.1 — Cozy RPG & Visual Novel Frosted UI + Audio Kit
-![COZY FROST Before vs After](docs/assets/cozy-frost-before-after.png)
-- **Live Browser Demo**: [Play COZY FROST Live](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/demos/cozy-frost/)
-- **Full 89-Asset Pro Pack (40% OFF $2.99 + Free Demo)**: [Get COZY FROST on itch.io](https://a3152557994-ship-it.itch.io/cozy-frost-ui-audio-kit)
+### 2. LOST SIGNAL VHS — Horror VCR, CRT & PSX Found-Footage Kit (100% Zero AI)
+- **Live Browser Preview**: [Play LOST SIGNAL VHS Demo](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/demos/lost-signal-vhs/)
+- **Full 103-File Pro Pack (`40% OFF $2.99`)**: [Get LOST SIGNAL VHS on itch.io](https://honghongstudio.itch.io/lost-signal-vhs-horror-ui-audio-kit)
+- **Pure MIT Code**: [`renpy/lost_signal_vhs/lost_signal_vhs_kit_gui.rpy`](renpy/lost_signal_vhs/lost_signal_vhs_kit_gui.rpy) + [`addons/honghong_adaptive_audio_ui/lost_signal_vhs_theme_template.tres`](addons/honghong_adaptive_audio_ui/lost_signal_vhs_theme_template.tres)
+- **Includes**: 60 2x Retina horror UI PNGs (Phosphor CRT Green, Camcorder REC Amber, Analog Tape Crimson), CRT dialogue & dossier panels, camcorder HUD, 20 analog VCR/Geiger WAV SFX, and 3 dread BGM loops + 1.8kHz stems.
 
-### 3. NEON BREACH v2.0 — Cyberpunk Animated Main Menu & Sci-Fi UI Kit
-![NEON BREACH Before vs After](docs/assets/neon-breach-before-after.png)
-- **Live Browser Demo**: [Play NEON BREACH Live](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/demos/neon-breach/)
-- **Full 89-Asset Pro Pack (40% OFF $2.99 + Free Demo)**: [Get NEON BREACH on itch.io](https://a3152557994-ship-it.itch.io/neon-breach-cyberpunk-ui-audio-kit)
+### 3. COZY FROST (v1.1) — Pastel Cozy RPG & Visual Novel UI Kit
+- **Live Browser Preview**: [Play COZY FROST Demo](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/demos/cozy-frost/)
+- **Full Pro Pack (`40% OFF $2.99`)**: [Get COZY FROST on itch.io](https://honghongstudio.itch.io/cozy-frost-ui-audio-kit)
+- **Pure MIT Code**: [`renpy/cozy_frost/cozy_frost_gui_lite.rpy`](renpy/cozy_frost/cozy_frost_gui_lite.rpy) + [`addons/honghong_adaptive_audio_ui/cozy_frost_theme_template.tres`](addons/honghong_adaptive_audio_ui/cozy_frost_theme_template.tres)
+- **Includes**: Crash-free `say_window` + `choice_button` + top HUD overlay, 3 pastel themes (Cream Milk, Sage Matcha, Warm Peach), 60 2x UI PNGs, 20 tactile SFX, and 3 cafe BGM loops + 1.8kHz stems.
+
+### 4. NEON BREACH (v2.0) — Cyberpunk 1080p Animated Menu & UI Kit
+- **Live Browser Preview**: [Play NEON BREACH Demo](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/demos/neon-breach/)
+- **Full Pro Pack (`40% OFF $2.99`)**: [Get NEON BREACH on itch.io](https://honghongstudio.itch.io/neon-breach-cyberpunk-ui-audio-kit)
+- **Pure MIT Code**: [`renpy/neon_breach/neon_breach_lite.rpy`](renpy/neon_breach/neon_breach_lite.rpy) + [`addons/honghong_adaptive_audio_ui/neon_breach_theme_template.tres`](addons/honghong_adaptive_audio_ui/neon_breach_theme_template.tres)
+- **Includes**: Seamless 1080p cyber-rain main menu video loop + static fallback, 3 cyber palettes (Cyan Netrunner, Amber Corp, Crimson Breach), 60 2x UI PNGs, 24 sci-fi WAV SFX, and 3 synth/ambient loops + 1.8kHz stems.
 
 ---
 
-## ⚡ 3-Line Ren'Py 8 & Godot 4 Quickstart
+## Quick Start: 0.00ms Dialogue Audio Ducking (Godot 4 & Ren'Py 8)
 
-### Ren'Py 8 (`game/`)
-Copy any folder inside [`renpy/`](renpy/) into your Ren'Py project's `game/` folder — uses genuine `init offset = 2`, `style say_window`, `choice_button`, and sample-locked `synchro_start=True` 1.8kHz dialogue ducking:
-```python
-$ heartlineos_play_bgm("01_Rooftop_Bell_Sunset")
-$ heartlineos_set_ducking(True)  # Smooth 0.00ms crossfade for reading!
-call screen heartline_phone_chat("REN", "Online • Rooftop", 84, [("them", "See you on the roof?")], [("On my way! (+5 ♥)", "go")])
-```
-
-### Godot 4 (`addons/honghong_adaptive_audio_ui/`)
-Copy [`addons/honghong_adaptive_audio_ui/`](addons/honghong_adaptive_audio_ui/) into your Godot project, enable the plugin in **Project Settings → Plugins**, and toggle dialogue ducking anytime:
+### Godot 4.x (`addons/honghong_adaptive_audio_ui/`)
+Copy `addons/honghong_adaptive_audio_ui/` into your project's `res://addons/`, enable **Honghong Adaptive 1.8kHz Audio Ducking** in **Project Settings -> Plugins**, and drive sample-locked main <-> soft stem transitions:
 ```gdscript
-$AdaptiveAudioDucking.set_dialogue_ducking(true) # Zero phase-drift 1.8kHz soft stem
+# Preload any of the 4 theme templates (HeartlineOS / LostSignalVHS / CozyFrost / NeonBreach)
+# and crossfade seamlessly when dialogue opens/closes:
+@onready var duck_ctl := AdaptiveAudioDucking.new()
+```
+Full source: [`addons/honghong_adaptive_audio_ui/AdaptiveAudioDucking.gd`](addons/honghong_adaptive_audio_ui/AdaptiveAudioDucking.gd).
+
+### Ren'Py 8 (`renpy/`)
+Drop any `.rpy` template from `renpy/` alongside the matching Pro asset folder (`HeartlineOS_Pro/`, `LostSignalVHS_Pro/`, `CozyFrost_Pro/`, or `NeonBreach_Pro/`) into your project's `game/` folder:
+```renpy
+$ cozy_frost_play_bgm("01_Morning_Matcha_Cafe")
+$ cozy_frost_set_ducking(True)   # Smoothly ducks 1.8kHz presence for crisp voice/text clarity!
 ```
 
 ---
 
-## 💎 Full Commercial Pro Packs vs. Free MIT Starter Repo
+## Pure-Code MIT Repo vs. Full Commercial Asset Packs
 
-| Edition | UI PNGs (3 Color Themes) | Tactile 48kHz SFX | Seamless BGM + 1.8kHz Stems | License & Support |
+| Tier | Engine Code (`addons/` + `renpy/`) | UI Textures (60–88 2x PNGs) | Tactile SFX (48kHz WAV) | Seamless BGM + 1.8kHz Stems |
 |---|---|---|---|---|
-| **GitHub MIT Starter** (This Repo) | Starter sample buttons & boxes | 2–8 starter WAVs | 1 compressed starter loop | Free MIT code + sample preview |
-| **Pro Complete Pack** ([**40% OFF $2.99 on itch.io**](https://itch.io/s/222281/creator-day-black-friday-2026)) | **All 60+ 2x Retina UI PNGs** (3 colorways × 4 states + 24 icons) | **All 20 48kHz stereo WAVs** | **All 3 WAV + OGG + MP3 loops + 3 `Dialogue_Soft` stems** | Unlimited commercial Steam/itch rights + Free Lite try-before-buy + 24h engine fix |
-| **All-Access Studio Bundle** | **Unlock all 3 Pro Packs (`$8.97` Sale)** | **All 60 SFX** | **All 9 BGM + 9 Stems** | Early buyers unlock upcoming Zero-AI kits at massive savings! |
+| **GitHub MIT Code Repo** (This Repo) | Full MIT `.rpy` screens + Godot 4 addon & `.tres` templates | Browser HTML5 Previews | Interactive Web Audio Preview | Previewed live in browser |
+| **Single Pro Complete Pack** ([**40% OFF $2.99 on itch.io**](https://itch.io/s/229641/winter-40-off-sale-999-4-kit-studio-bundle)) | Included | All 60 2x Retina PNGs + 24 Icons | Full 20–24 WAV SFX | 3 Loops (WAV/OGG/MP3) + 3 Ducking Stems + Commercial License |
+| **All-4 Studio Bundle** ([**$9.99 Bundle**](https://itch.io/s/229641/winter-40-off-sale-999-4-kit-studio-bundle)) | All 4 Templates | **240 2x Retina PNGs (Incl. 2x Zero AI)** | **84 Commercial WAV SFX** | **12 Seamless Loops + 12 Ducking Stems (Save 50%)** |
