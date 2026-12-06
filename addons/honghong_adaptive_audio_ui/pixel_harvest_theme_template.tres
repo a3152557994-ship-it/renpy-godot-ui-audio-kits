@@ -1,0 +1,51 @@
+[gd_resource type="Theme" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://PixelHarvest_Pro/UI/Buttons/btn_oak_normal.png" id="1"]
+[ext_resource type="Texture2D" path="res://PixelHarvest_Pro/UI/Buttons/btn_oak_hover.png" id="2"]
+[ext_resource type="Texture2D" path="res://PixelHarvest_Pro/UI/Buttons/btn_oak_pressed.png" id="3"]
+[ext_resource type="Texture2D" path="res://PixelHarvest_Pro/UI/Buttons/btn_oak_disabled.png" id="4"]
+[ext_resource type="Texture2D" path="res://PixelHarvest_Pro/UI/Panels/vn_dialogue_box_pixel.png" id="5"]
+
+[sub_resource type="StyleBoxTexture" id="SB_normal"]
+texture = ExtResource("1")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="SB_hover"]
+texture = ExtResource("2")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="SB_pressed"]
+texture = ExtResource("3")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="SB_disabled"]
+texture = ExtResource("4")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="SB_panel"]
+texture = ExtResource("5")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+
+[resource]
+Button/colors/font_color = Color(0.25, 0.14, 0.09, 1)
+Button/colors/font_hover_color = Color(0.12, 0.21, 0.13, 1)
+Button/styles/disabled = SubResource("SB_disabled")
+Button/styles/hover = SubResource("SB_hover")
+Button/styles/normal = SubResource("SB_normal")
+Button/styles/pressed = SubResource("SB_pressed")
+PanelContainer/styles/panel = SubResource("SB_panel")

@@ -9,16 +9,18 @@
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f131a; color: #eef2f7; line-height: 1.55; }
   header { padding: 44px 20px 28px; text-align: center; background: radial-gradient(circle at 50% 0%, #24324a, #0f131a 70%); border-bottom: 1px solid #253042; }
   h1 { font-size: clamp(26px, 4.5vw, 42px); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; }
-  .sub { max-width: 780px; margin: 0 auto 22px; color: #b7c4d6; font-size: 16px; }
+  .sub { max-width: 800px; margin: 0 auto 22px; color: #b7c4d6; font-size: 16px; }
   .cta-bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   .btn-main { background: #fa5c5c; color: #fff; padding: 13px 24px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 15px; }
   .btn-sec { background: #202a38; color: #e2eaf4; border: 1px solid #3c4d63; padding: 13px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; }
-  main { max-width: 1180px; margin: 32px auto; padding: 0 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+  main { max-width: 1180px; margin: 32px auto; padding: 0 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
   .card { background: #171d27; border: 1px solid #2b3545; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
   .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-bottom: 1px solid #2b3545; }
   .body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
   .tag { display: inline-block; background: #24382c; color: #84e6a3; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-bottom: 6px; }
   .tag-horror { background: #18342b; color: #34d399; }
+  .tag-gothic { background: #361d29; color: #f4b860; }
+  .tag-pixel { background: #293622; color: #a7f3d0; }
   h2 { font-size: 19px; margin-bottom: 6px; }
   p { color: #b3c0d1; font-size: 14px; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -30,10 +32,10 @@
 <body>
 <header>
   <h1>Plug-and-Play Ren'Py 8 &amp; Godot 4 UI + Adaptive Audio Kits</h1>
-  <p class="sub">Stop fighting broken <code>screens.rpy</code> overrides or flat gray placeholder boxes. Audition every tactile UI click and our <strong>0.00ms 1.8kHz dialogue audio ducking</strong> stems live in your phone or desktop browser before downloading!</p>
+  <p class="sub">Stop fighting broken <code>screens.rpy</code> overrides or flat gray placeholder boxes. Audition all 6 kits — every tactile UI click and our <strong>0.00ms 1.8kHz dialogue audio ducking</strong> stems — live in your browser before downloading!</p>
   <div class="cta-bar">
-    <a class="btn-main" href="https://itch.io/s/229641/winter-40-off-sale-999-4-kit-studio-bundle" target="_blank">❄️ Winter Sale: 40% OFF ($2.99) &amp; $9.99 4-Kit Studio Bundle</a>
-    <a class="btn-sec" href="https://github.com/a3152557994-ship-it/renpy-godot-ui-audio-kits" target="_blank">⭐ Pure MIT Code on GitHub (v1.1.0)</a>
+    <a class="btn-main" href="https://itch.io/s/229641/winter-40-off-sale-999-4-kit-studio-bundle" target="_blank">❄️ Winter Sale: 40% OFF ($2.99) &amp; $11.99 6-Kit Studio Bundle</a>
+    <a class="btn-sec" href="https://github.com/a3152557994-ship-it/renpy-godot-ui-audio-kits" target="_blank">⭐ Pure MIT Code on GitHub (v1.2.0)</a>
   </div>
 </header>
 <main>
@@ -55,13 +57,41 @@
     <img src="assets/lost-signal-vhs-before-after.png" alt="LOST SIGNAL VHS Before vs After" />
     <div class="body">
       <div>
-        <span class="tag tag-horror">100% ZERO AI • NEW HORROR CRT/VCR</span>
+        <span class="tag tag-horror">100% ZERO AI • HORROR CRT/VCR</span>
         <h2>LOST SIGNAL VHS — Horror CRT &amp; PSX UI</h2>
         <p>Phosphor CRT Green, REC Amber &amp; Crimson Tape palettes: 60 2x horror UI PNGs, dossier frames, 20 analog VCR/Geiger SFX &amp; 3 dread BGM stems.</p>
       </div>
       <div class="actions">
         <a class="play" href="demos/lost-signal-vhs/index.html">📼 Live Preview</a>
         <a class="buy" href="https://honghongstudio.itch.io/lost-signal-vhs-horror-ui-audio-kit" target="_blank">Pro $2.99 (-40%)</a>
+      </div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="assets/obsidian-relic-before-after.png" alt="OBSIDIAN RELIC Before vs After" />
+    <div class="body">
+      <div>
+        <span class="tag tag-gothic">100% ZERO AI • DARK FANTASY RPG</span>
+        <h2>OBSIDIAN RELIC — Gothic RPG UI Kit</h2>
+        <p>Gilded Brass, Blood Crimson &amp; Arcane Azure themes: 60 2x Retina Gothic UI PNGs, HP/mana rune bars, 20 forge SFX &amp; 3 cello/dungeon loops.</p>
+      </div>
+      <div class="actions">
+        <a class="play" href="demos/obsidian-relic/index.html">⚔️ Live Preview</a>
+        <a class="buy" href="https://honghongstudio.itch.io/obsidian-relic-dark-fantasy-rpg-ui-audio-kit" target="_blank">Pro $2.99 (-40%)</a>
+      </div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="assets/pixel-harvest-before-after.png" alt="PIXEL HARVEST Before vs After" />
+    <div class="body">
+      <div>
+        <span class="tag tag-pixel">100% ZERO AI • PIXEL FARMING SIM</span>
+        <h2>PIXEL HARVEST — Pixel Farm RPG UI</h2>
+        <p>88 pixel-grid exact UI PNGs (Honey Oak, Meadow Moss, Wild Berry), 12-slot inventory grid, shop modal, 26 crop/tool icons &amp; 20 cozy farm SFX.</p>
+      </div>
+      <div class="actions">
+        <a class="play" href="demos/pixel-harvest/index.html">🌾 Live Preview</a>
+        <a class="buy" href="https://honghongstudio.itch.io/pixel-harvest-farming-rpg-ui-audio-kit" target="_blank">Pro $2.99 (-40%)</a>
       </div>
     </div>
   </article>

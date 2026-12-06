@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>PIXEL HARVEST v1.0 — Cozy Pixel Farming RPG &amp; VN UI + Audio Demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
+    min-height: 100dvh;
+    background: #1b281c url("PixelHarvest_Pro/Backgrounds/bg_sunny_farm_pixel_1080p.png") no-repeat center / cover fixed;
+    image-rendering: pixelated;
+    color: #402416;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px 14px;
+  }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .hud {
+    background: url("PixelHarvest_Pro/UI/Panels/hud_farm_bar_pixel.png") no-repeat center / 100% 100%;
+    min-width: 260px; height: 60px; padding: 0 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    font-weight: 800; font-size: 14px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .px-btn {
+    height: 48px; padding: 0 18px; border: none; cursor: pointer;
+    font-family: inherit; font-weight: 800; font-size: 13px; color: #402416;
+    background: url("PixelHarvest_Pro/UI/Buttons/btn_oak_normal.png") no-repeat center / 100% 100%;
+  }
+  .px-btn:hover { background-image: url("PixelHarvest_Pro/UI/Buttons/btn_oak_hover.png"); transform: translateY(-2px); }
+  .px-btn:active { background-image: url("PixelHarvest_Pro/UI/Buttons/btn_oak_pressed.png"); transform: scale(0.96); }
+  .center { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: auto 0; }
+  .choice {
+    width: min(470px, 94vw); height: 52px; border: none; cursor: pointer;
+    font-family: inherit; font-weight: 800; font-size: 14px; color: #402416;
+    background: url("PixelHarvest_Pro/UI/Panels/vn_choice_normal.png") no-repeat center / 100% 100%;
+  }
+  .choice:hover { background-image: url("PixelHarvest_Pro/UI/Panels/vn_choice_hover.png"); color: #203622; }
+  .dlg-wrap { width: min(880px, 96vw); margin: 0 auto; position: relative; padding-top: 24px; cursor: pointer; }
+  .nameplate {
+    position: absolute; top: 0; left: 22px; min-width: 220px; height: 40px; padding: 0 18px;
+    background: url("PixelHarvest_Pro/UI/Panels/vn_nameplate_pixel.png") no-repeat center / 100% 100%;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;
+  }
+  .dlg-box {
+    min-height: 136px; padding: 28px 30px 20px;
+    background: url("PixelHarvest_Pro/UI/Panels/vn_dialogue_box_pixel.png") no-repeat center / 100% 100%;
+    font-size: 15px; line-height: 1.5; font-weight: 700;
+  }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(18, 12, 10, 0.7); display: none;
+    align-items: center; justify-content: center; z-index: 40; padding: 14px;
+  }
+  .modal-bg.open { display: flex; }
+  .shop-win {
+    width: min(500px, 95vw); padding: 28px 26px; text-align: center;
+    background: url("PixelHarvest_Pro/UI/Panels/shop_panel_pixel.png") no-repeat center / 100% 100%;
+  }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+  .slot {
+    aspect-ratio: 1; padding: 10px; border: none; cursor: pointer;
+    background: url("PixelHarvest_Pro/UI/Panels/inventory_slot_normal.png") no-repeat center / 100% 100%;
+  }
+  .slot.sel { background-image: url("PixelHarvest_Pro/UI/Panels/inventory_slot_selected.png"); }
+  .slot img { width: 100%; height: 100%; object-fit: contain; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="hud"><span id="dayTxt">SPRING • DAY 14</span><span id="goldTxt">1250 G</span></div>
+    <div class="btn-row">
+      <button class="px-btn" onclick="harvestTurnip()">🌱 Harvest (+40G)</button>
+      <button class="px-btn" onclick="openShop()">🧺 Inventory / Shop</button>
+      <button class="px-btn" id="duckBtn" onclick="toggleDuck()">🎧 1.8kHz Duck: OFF</button>
+      <button class="px-btn" onclick="switchPalette()">🎨 Theme</button>
+    </div>
+  </div>
+  <div class="center">
+    <button class="choice" onclick="cycleBgm()">🎵 Switch Meadow / Shop / Campfire BGM</button>
+    <button class="choice" onclick="openShop()">🪙 Open 12-Slot Pixel Shop &amp; Buy Seeds</button>
+    <button class="choice" onclick="toggleTime()">🌙 Toggle Sunny Farm / Campfire Night</button>
+  </div>
+  <div class="dlg-wrap" onclick="nextLine()">
+    <div class="nameplate">VILLAGER PIP • SEED SHOP</div>
+    <div class="dlg-box" id="dlgTxt">"Fresh turnip seeds arrived this morning! Tap any wooden button or open the pixel bag to test our crisp 48kHz SFX &amp; 1.8kHz voice ducking stems!"</div>
+  </div>
+  <div class="modal-bg" id="shopBg" onclick="closeShop()">
+    <div class="shop-win" onclick="event.stopPropagation()">
+      <h3>PIXEL HARVEST // FARM SHOP &amp; BAG</h3>
+      <p style="font-size:12px;margin-top:4px;">Tap any 16x16 crisp icon to trigger real 48kHz item SFX!</p>
+      <div class="grid">
+        <button class="slot sel" onclick="pickItem(this,'icon_turnip','Turnip Sprout (+40G!)','04_crop_harvest_pop.wav',40)"><img src="PixelHarvest_Pro/UI/Icons_64x64_Retina/icon_turnip.png"/></button>
+        <button class="slot" onclick="pickItem(this,'icon_coin','Sold Berry Jam (+120G!)','03_coin_clink_gold.wav',120)"><img src="PixelHarvest_Pro/UI/Icons_64x64_Retina/icon_coin.png"/></button>
+        <button class="slot" onclick="pickItem(this,'icon_watercan','Watered Crops!','05_water_splash_can.wav',0)"><img src="PixelHarvest_Pro/UI/Icons_64x64_Retina/icon_watercan.png"/></button>
+        <button class="slot" onclick="pickItem(this,'icon_potion','Restored Energy (+20)!','13_save_sparkle_chime.wav',-35)"><img src="PixelHarvest_Pro/UI/Icons_64x64_Retina/icon_potion.png"/></button>
+        <button class="slot" onclick="pickItem(this,'icon_axe','Chopped Oak Timber!','14_axe_chop_timber.wav',15)"><img src="PixelHarvest_Pro/UI/Icons_64x64_Retina/icon_axe.png"/></button>
+        <button class="slot" onclick="pickItem(this,'icon_berry','Picked Wild Berries!','04_crop_harvest_pop.wav',25)"><img src="PixelHarvest_Pro/UI/Icons_64x64_Retina/icon_berry.png"/></button>
+        <button class="slot" onclick="pickItem(this,'icon_fish','Caught River Trout!','10_shop_register_bell.wav',80)"><img src="PixelHarvest_Pro/UI/Icons_64x64_Retina/icon_fish.png"/></button>
+        <button class="slot" onclick="pickItem(this,'icon_heart','Villager Friendship +1♥!','20_level_up_harvest.wav',0)"><img src="PixelHarvest_Pro/UI/Icons_64x64_Retina/icon_heart.png"/></button>
+      </div>
+      <p id="shopLog" style="font-size:13px;font-weight:800;margin-bottom:10px;">Select an icon above!</p>
+      <button class="px-btn" onclick="closeShop()">Close Shop [ESC]</button>
+    </div>
+  </div>
+<script>
+const SFX = "PixelHarvest_Pro/Audio/SFX/";
+const probe = document.createElement("audio");
+const canOgg = !!(probe.canPlayType && probe.canPlayType('audio/ogg; codecs="vorbis"').replace(/no/,""));
+const ext = canOgg ? ".ogg" : ".mp3";
+const STEMS = ["01_Morning_Meadow","02_Woodland_Shop","03_Starlight_Campfire"];
+const PALS = ["oak","moss","berry"];
+const LINES = [
+  `"Fresh turnip seeds arrived this morning! Tap any wooden button or open the pixel bag to test our crisp 48kHz SFX & 1.8kHz voice ducking stems!"`,
+  `"100% Zero Generative AI — hand-coded 16x16 icons + 4x crisp Retina UI PNGs + Ren'Py 8, Godot 4 & Unity 9-Slice templates!"`,
+  `"Notice how opening the Shop smoothly swaps to the 0.00ms Dialogue_Soft BGM stem without drowning out dialogue!"`
+];
+let gold=1250, bi=0, li=0, pi=0, night=false, soft=false;
+const bgm = new Audio(); bgm.loop=true; bgm.volume=0.78;
+function sfx(f){ try{const a=new Audio(SFX+f);a.volume=0.88;a.play().catch(()=>{});}catch{} }
+function setBgm(d){
+  const t = bgm.currentTime || 0, paused = bgm.paused;
+  bgm.src = (d && canOgg) ? "PixelHarvest_Pro/Audio/BGM_Dialogue_Layers/"+STEMS[bi]+"_Dialogue_Soft_Loop.ogg" : "PixelHarvest_Pro/Audio/BGM/"+STEMS[bi]+"_Loop"+ext;
+  bgm.onloadedmetadata=()=>{ try{bgm.currentTime=t%(bgm.duration||1);}catch{}; if(!paused) bgm.play().catch(()=>{}); };
+  if(paused) bgm.play().catch(()=>{});
+}
+function harvestTurnip(){ gold+=40; document.getElementById("goldTxt").textContent=gold+" G"; sfx("04_crop_harvest_pop.wav"); if(bgm.paused) setBgm(soft); }
+function openShop(){ sfx("07_inventory_open_wood.wav"); document.getElementById("shopBg").classList.add("open"); if(!soft){ soft=true; document.getElementById("duckBtn").textContent="🎧 1.8kHz Duck: ON"; } setBgm(true); }
+function closeShop(){ sfx("06_menu_cancel_soft.wav"); document.getElementById("shopBg").classList.remove("open"); soft=false; document.getElementById("duckBtn").textContent="🎧 1.8kHz Duck: OFF"; setBgm(false); }
+function pickItem(el,ic,msg,wav,dg){ document.querySelectorAll(".slot").forEach(s=>s.classList.remove("sel")); el.classList.add("sel"); gold=Math.max(0,gold+dg); document.getElementById("goldTxt").textContent=gold+" G"; document.getElementById("shopLog").textContent=msg; sfx(wav); }
+function toggleDuck(){ soft=!soft; document.getElementById("duckBtn").textContent="🎧 1.8kHz Duck: "+(soft?"ON":"OFF"); sfx("16_toggle_switch_flip.wav"); setBgm(soft); }
+function cycleBgm(){ bi=(bi+1)%3; sfx("01_wood_tap_confirm.wav"); setBgm(soft); }
+function nextLine(){ li=(li+1)%LINES.length; document.getElementById("dlgTxt").innerHTML=LINES[li]; sfx("12_dialogue_blip_cozy.wav"); if(bgm.paused) setBgm(soft); }
+function switchPalette(){ pi=(pi+1)%3; const p=PALS[pi]; document.querySelectorAll(".px-btn").forEach(b=>{b.style.backgroundImage=`url("PixelHarvest_Pro/UI/Buttons/btn_${p}_normal.png")`;}); sfx("13_save_sparkle_chime.wav"); }
+function toggleTime(){ night=!night; document.body.style.backgroundImage=`url("PixelHarvest_Pro/Backgrounds/${night?"bg_campfire_night_pixel_1080p.png":"bg_sunny_farm_pixel_1080p.png"}")`; document.getElementById("dayTxt").textContent=night?"SPRING • 9:40 PM":"SPRING • DAY 14"; sfx("18_chest_open_creak.wav"); }
+</script>
+</body>
+</html>
