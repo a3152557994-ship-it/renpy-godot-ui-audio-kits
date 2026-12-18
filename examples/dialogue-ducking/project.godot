@@ -1,0 +1,10 @@
+config_version=5
+[application]
+config/name="Dialogue Ducking Lab"
+run/main_scene="res://lab.tscn"
+[display]
+window/size/viewport_width=880
+window/size/viewport_height=560
+window/stretch/mode="canvas_items"
+[rendering]
+renderer/rendering_method="gl_compatibility"

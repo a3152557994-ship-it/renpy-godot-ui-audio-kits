@@ -2,6 +2,12 @@
 
 [Try six interactive scenes](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/) · [Build a working Godot button](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/tutorial.html) · [Download free UI samples](https://honghongstudio.itch.io/free-zero-ai-ui-starter-godot-renpy)
 
+## Godot 4 dialogue ducking without an audio plugin
+
+[Try the volume fade in your browser](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/dialogue-ducking.html) · [Download the standalone Godot project](docs/DialogueDucking-Godot4.zip) · [Read the GDScript](examples/dialogue-ducking/lab.gd)
+
+Open the small project separately. Press Play sound, then Start dialogue. The slider changes the music level without restarting playback. A generated test tone is built in. No purchased art or audio is required. The six theme templates below use separate asset folders.
+
 ## Start with a single scene
 
 Each preview has two choices, short feedback sounds and two versions of a music excerpt. The full kits have individual assets for use in your own project. Check the product pages for current prices and license terms.

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Godot 4 music ducking for dialogue · Free GDScript project</title>
+<meta name="description" content="Try a 220 ms music fade in a café scene. Download a standalone Godot 4 project with an AudioStreamPlayer, a volume slider and interruptible tweens.">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:990px;padding:3vh 5%;font:17px/1.55 system-ui;background:#102629;color:#f9f4e7}h1,h2{font:normal clamp(32px,5.5vw,58px)/1.08 Georgia;margin:24px 0 12px}h2{font-size:30px}small{letter-spacing:.12em;color:#ffcc86}a{color:#adedd2;text-underline-offset:4px}header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}figure{margin:24px 0 16px;background:#203c40;border-radius:18px;overflow:hidden}img{width:100%;max-height:310px;display:block;object-fit:cover;object-position:50% 35%}section{padding:20px}blockquote{margin:0 0 18px;font:25px/1.3 Georgia}button,.zip{background:#ffcd89;color:#15272b;border:none;font:bold 16px system-ui;padding:14px 18px;border-radius:10px;cursor:pointer;display:inline-block;text-decoration:none}button+button{background:#a2e6cf}nav,label{display:flex;gap:12px;flex-wrap:wrap;align-items:center}label{margin:20px 0 0}input{accent-color:#a2e6cf;flex:auto;min-width:100px;max-width:100%}output{font-variant-numeric:tabular-nums}footer{margin:36px 0;color:#cedfda;font-size:15px}code{color:#f9d69d;overflow-wrap:anywhere}
+</style></head><body>
+<header><a href="index.html">Honghong Studio</a><small>GODOT 4 / AUDIO LAB</small></header>
+<h1>Can you hear the last train?</h1>
+<p>Play this café excerpt at low volume. Read the line aloud, then switch dialogue on. Listen for the last word as the music drops. No microphone needed.</p>
+<figure><img src="demos/cozy-frost/wide.jpg" alt="Cozy Frost café menu preview"><section>
+<blockquote>“One hot chocolate for the last train, please.”</blockquote>
+<audio id="track" preload="metadata" loop src="demos/cozy-frost/mix0.mp3"></audio>
+<nav><button id="play">Play music</button><button id="talk" aria-pressed="false">Start dialogue</button></nav>
+<label>Dialogue drop <input type="range" min="0" max="24" value="9" id="drop"><output id="db">9 dB</output></label>
+<div role="status" id="status"></div></section></figure>
+<h2>Keep the music running in Godot</h2>
+<p>Start one <code>AudioStreamPlayer</code> and leave it playing. For a 9 dB drop, fade <code>volume_db</code> from −6 to −15 over 0.22 seconds. When the line ends, return to −6. If the next line starts early, cancel the old tween before starting the next one. Otherwise the first fade can bring the music back mid-sentence.</p>
+<a class="zip" href="DialogueDucking-Godot4.zip" download>Free Godot 4 project ↓</a>
+<p>Unzip, import <code>project.godot</code> and run the scene. It starts with a test tone. To use your own music, drag a licensed audio stream into the root node’s Music field. The café recording and artwork stay in this browser preview.</p>
+<h2>What if the whole room goes quiet?</h2>
+<p>Try a mix with less midrange instead of lowering everything. <a href="https://studio.yanjiusuo.ltd/winter-listen">Compare Winter Hearth mixes with your voice</a> or <a href="demos/cozy-frost/">try the café buttons and sounds</a>.</p>
+<p>Optional full packs on Creem · <a href="https://www.creem.io/product/prod_1UzulyIov62x4xjs0iYaxM">Cozy Frost UI &amp; audio</a> · <a href="https://www.creem.io/product/prod_25JBJU6zrDLgsAXtWFfFrk">Winter Hearth music</a></p>
+<footer>AI-assisted preview art, music, code and dialogue. Check your game jam rules. The free project works without either pack.</footer>
+<script>
+const el=id=>document.getElementById(id),music=el('track'),talk=el('talk'),play=el('play'),slider=el('drop');
+let active=false,ctx,gain;
+function mix(){
+ el('db').textContent=slider.value+' dB';
+ talk.textContent=active?'End dialogue':'Start dialogue';talk.setAttribute('aria-pressed',String(active));
+ if(!gain)return;
+ const t=ctx.currentTime,p=gain.gain,old=p.value;
+ p.cancelScheduledValues(t);p.setValueAtTime(old,t);
+ p.exponentialRampToValueAtTime(10**((-6-(active?+slider.value:0))/20),t+.22);
+}
+slider.oninput=mix;talk.onclick=()=>{active=!active;mix()};
+play.onclick=async()=>{try{
+ if(!music.paused){music.pause();return}
+ if(!ctx){ctx=new AudioContext();gain=ctx.createGain();gain.gain.value=.5;ctx.createMediaElementSource(music).connect(gain).connect(ctx.destination)}
+ await ctx.resume();mix();await music.play();el('status').textContent='';
+}catch{el('status').textContent='Audio unavailable. Try reloading or use the free project below.'}};
+music.onplaying=()=>play.textContent='Pause music';music.onpause=()=>play.textContent='Play music';
+</script></body></html>
