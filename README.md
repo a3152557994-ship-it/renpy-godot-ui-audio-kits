@@ -2,6 +2,12 @@
 
 [Try six interactive scenes](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/) · [Build a working Godot button](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/tutorial.html) · [Download free UI samples](https://honghongstudio.itch.io/free-zero-ai-ui-starter-godot-renpy)
 
+## The Last Tram · a free café scene for Ren’Py 8 and Godot 4
+
+[Play in your browser](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/cafe/) · [Get both editable projects](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/Last-Tram-Cafe.zip) · [Change the dialogue](docs/cafe/README.txt)
+
+Open the door for one last customer. Serve matcha or peach tea, hear the music fade under her reply and collect a coin. The ZIP works on its own. The example uses one music loop with a volume change. [Cozy Frost](https://honghongstudio.itch.io/cozy-frost-ui-audio-kit) adds separate dialogue mixes and more UI. AI-assisted story, code, music and background. The new sample’s [media license](docs/cafe/game/media/LICENSE.txt) is separate from its [code license](docs/cafe/CODE-LICENSE.txt).
+
 ## Three free Ren’Py choice screens
 
 [Download the script ZIP](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/RenPy-Lite-Screens.zip) · [Calls and upgrade notes](renpy/README.md)

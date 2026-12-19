@@ -1,0 +1,23 @@
+COZY FROST — Commercial & Personal Asset License (v1.0)
+========================================================
+
+Thank you for downloading COZY FROST!
+
+WHAT YOU CAN DO:
+- Use all UI components, icons, backgrounds, SFX, and BGM loops in unlimited
+  personal, game jam, and COMMERCIAL projects (PC, Mobile, Web, Console).
+- Modify, recolor, slice, resize, or remix any asset to fit your game.
+- Use in promotional trailers, devlogs, YouTube videos, and livestreams with
+  no copyright claims.
+- Credit is appreciated ("UI & Audio by Cozy Frost Kit") but NOT required.
+
+WHAT YOU CANNOT DO:
+- Resell, redistribute, or repackage the raw asset files as your own standalone
+  asset pack, template bundle, or stock library.
+- Claim original authorship of the unmodified files.
+
+AI DISCLOSURE NOTE:
+- All 60 modular UI components, icons, sliders, bars, panels, and all 20 UI
+  sound effects are custom vector/DSP-crafted with zero AI generation.
+- The 2 painterly backgrounds and 3 BGM stems were created with commercially
+  licensed Google AI Ultra media tools and manually mastered into game loops.
