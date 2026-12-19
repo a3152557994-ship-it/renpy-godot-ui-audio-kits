@@ -2,6 +2,16 @@
 
 [Try six interactive scenes](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/) · [Build a working Godot button](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/tutorial.html) · [Download free UI samples](https://honghongstudio.itch.io/free-zero-ai-ui-starter-godot-renpy)
 
+## A five-slot RPG inventory row in Godot 4
+
+[Choose five rewards in the loot bar builder](https://studio.yanjiusuo.ltd/arcane-relics-preview) · [View the GDScript](examples/loot-bar/loot_bar.gd) · [Get the free PNGs](https://honghongstudio.itch.io/free-40-transparent-rpg-cyber-icons)
+
+1. Start a blank scene with an **HBoxContainer** root. Copy the unzipped `icons_64` folder to the project root. The first potion should be at `res://icons_64/01_potions_elixirs_01.png`.
+2. Attach `loot_bar.gd` to that empty container and run the scene. You should see a vial, sword, chest, coins and food. The five slots have a 48 px minimum. Hover over a reward to find its file.
+3. To swap an item, start with **First chest**, remove a reward and select another from **Free 40**. Download your revised script and attach it in a test scene. A missing file prints its path in the Godot debugger.
+
+The script contains no images. The 40 free designs and the 200 additional designs in the full pack use AI-assisted artwork. Use the license supplied with the icons. Only the extra designs require the paid pack.
+
 ## Godot 4 dialogue ducking without an audio plugin
 
 [Try the volume fade in your browser](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/dialogue-ducking.html) · [Download the standalone Godot project](docs/DialogueDucking-Godot4.zip) · [Read the GDScript](examples/dialogue-ducking/lab.gd)
