@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>末班电车 · 免费咖啡馆游戏示例 · Ren’Py 与 Godot 4</title>
+<meta name="description" content="试做深夜咖啡馆的最后一单，免费下载两个英文工程，尝试修改对话与音量。">
+<meta property="og:image" content="https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/cafe/game/media/room.jpg">
+<link rel="icon" href="game/media/cup.png">
+<style>
+*{box-sizing:border-box}
+body{background:#201917;color:#fff3dd;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(100% - 32px,1010px);margin:auto;padding-bottom:30px}
+header,nav,.strip,.actions,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,nav,footer{justify-content:space-between}
+header{padding:17px 0}
+header a,small,.strip{font-size:13px;font-weight:650;letter-spacing:1.2px}
+a{color:#ffd398;text-underline-offset:4px}
+button,.download{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0}
+button:focus-visible,a:focus-visible{outline:3px solid #79ebea;outline-offset:3px}
+article{position:relative;isolation:isolate;background:linear-gradient(#160d0844,transparent 50%,#241410bd),url(game/media/room.jpg) center/cover;min-height:clamp(454px,58vw,570px);border-radius:17px;box-shadow:0 0 0 1px #eac69640;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,3.7vw,38px);gap:60px}
+.strip{justify-content:space-between;gap:6px}
+.strip>*{display:flex;align-items:center;background:#261814ea;min-height:44px;gap:9px;border-radius:30px;padding:5px 15px}
+.strip img{width:28px;height:28px}
+#sound{letter-spacing:.3px}
+.box{background:#281915f2;border:1px solid #ffce935c;box-shadow:0 14px 46px #38160944;border-radius:14px;padding:clamp(17px,3vw,29px)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(30px,4.7vw,51px)/1.06 Georgia,serif;margin:6px 0 10px}
+small{color:#ffcf8c;text-transform:uppercase;letter-spacing:1.9px}
+#line{font:normal clamp(18px,2.6vw,25px)/1.6 system-ui;max-width:760px}
+.actions{margin-top:18px}
+.actions button,.download{padding:13px 24px;color:#472516;background:#ffdfb0;border-radius:30px;font-weight:740;box-shadow:0 3px #a55d39;text-decoration:none}
+.actions button:nth-child(2){background:#ffd0b5}
+.actions button:first-child:not(:only-child){background:#dbe6ba}
+.actions button:hover,.download:hover{background:#fff7e4}
+.actions button:active{transform:translateY(2px)}
+nav{padding:22px 0 20px;border-bottom:1px solid #6b4838}
+h2{font:normal 27px Georgia,serif;margin-bottom:5px}
+nav p,footer,.note{font-size:14px;color:#decfc4}
+.download{background:#d7e8c7;box-shadow:none}
+.note{padding:17px 0 8px}
+footer{padding-top:13px}
+#mix{letter-spacing:0;font-size:14px;font-weight:500;display:block;color:#e3d0be;margin-top:14px}
+@media(max-width:620px){
+main{width:calc(100% - 22px)}
+header a,header small,.strip{font-size:11px;letter-spacing:.5px}
+article{min-height:480px;gap:115px;background-position:62% 50%}
+.strip>*{padding:3px 9px;gap:5px}
+.strip img{width:21px;height:21px}
+.actions{gap:9px}.actions button{flex:auto;padding:12px;font-size:15px}
+nav{gap:16px}nav .download{text-align:center;width:100%}h2{font-size:23px}footer{align-items:start}
+}
+details{margin-top:20px}summary{color:#ffd398;cursor:pointer}video{display:block;max-width:100%;width:min(320px,44vh);margin:15px auto;border-radius:12px;background:#241918}
+#next{display:block;margin-top:14px}#next[hidden]{display:none}.kit{font-weight:700}#next a{display:inline-block;padding:6px 0}
+</style></head>
+<body><main>
+<header><a href="../">Honghong Studio</a><a href="./">English</a></header>
+<article aria-label="末班电车">
+<div class="strip"><span><img alt="" src="game/media/cup.png">23:48</span><span><img alt="金币" src="game/media/coin.png"><b id="coins">0</b></span><button id="sound" aria-pressed="true">声音已开</button></div>
+<div class="box"><div aria-live="polite" aria-atomic="true"><small id="name">打烊前</small><h1>末班电车</h1>
+<p id="line">你刚把最后一把椅子倒扣在桌上，玻璃窗就被人轻轻敲了两下。</p></div>
+<div class="actions"><button>开门</button></div>
+<span id="mix">最后一单 · 开门后播放声音。</span><span id="next" hidden><a class="kit" href="https://mbd.pub/o/bread/YZaYl5tpag==">再做一幕？查看中文菜单与音效包 ↗</a></span></div></article>
+<nav><div><h2>想把这场戏用进自己的游戏？</h2><p>免费工程含一张背景、一段音乐和三种音效。两套工程均为英文，解压后选用其一即可。</p></div>
+<a class="download" href="../Last-Tram-Cafe.zip" download>免费下工程 ZIP ↓</a></nav>
+<section style="padding:18px 0"><h2>已有配乐和背景，只缺菜单与音效</h2>
+<p>面包多中文轻量版包含 60 张 UI 图、20 个短音效、Godot 4 主题和本地可改字预览。不含本页配乐、背景或完整经营系统。已有完整版无需重复购买。</p>
+<p style="margin:13px 0"><a id="kit" href="https://mbd.pub/o/bread/YZaYl5tpag==">查看中文界面包与售价 ↗</a></p></section>
+<p class="note">本页音乐、背景、代码和故事有 AI 辅助。免费工程内的美术与音乐按<a href="game/media/LICENSE.txt">素材许可</a>可用于商业游戏，禁止作为素材包再分发。</p>
+<footer><a href="../zh-winter.html">试听 5 段圣诞游戏配乐</a><a href="./#watch">看 14 秒英文演示</a></footer>
+<p class="note">本页通过 Cloudflare 汇总互动次数，不使用 Cookie 或访客编号。<a href="?no_counts=1">不计数试玩</a></p>
+</main>
+<script>
+const pick=s=>document.querySelector(s), choices=pick('.actions'), sound=pick('#sound')
+let quiet=false, step=0, tickets=0, track=new Audio('game/media/rain.mp3'), fade, broken=false
+const tones=['bell','tap','tip'].map(s=>new Audio('game/media/'+s+'.wav'))
+track.loop=true
+function play(a){a.currentTime=0;a.play().catch(()=>{if(!a.paused || a.error){broken=true;mix()}})}
+function mix(){
+ const hushed=step===2||step===3
+ const target=hushed?.22:.68, from=track.volume
+ clearInterval(fade)
+ let i=0
+ fade=setInterval(()=>{i++; track.volume=from+(target-from)*i/12; if(i===12)clearInterval(fade)},22)
+ for(const a of [track,...tones])a.muted=quiet
+ sound.textContent=quiet?'已静音':'声音已开'
+ sound.setAttribute('aria-pressed',String(!quiet))
+ pick('#mix').textContent=quiet?'已静音，可以继续体验。':broken?'音频暂时不可用，可以继续点单。':!step?'最后一单 · 开门后播放声音。':hushed?'对话中 · 音乐音量自动降低。':step===4?'已收一枚金币 · 音乐音量恢复。':'留意客人说话时背景音乐的变化。'
+}
+sound.onclick=()=>{quiet=!quiet;mix();if(step&&!quiet&&track.paused)play(track)}
+function show(n,name,line,buttons){
+ step=n;pick('article').dataset.stage=n;pick('#next').hidden=n!==4;pick('#coins').textContent=tickets
+ pick('h1').hidden=!!n
+ pick('#name').textContent=name;pick('#line').textContent=line
+ choices.replaceChildren(...buttons.map((text,i)=>{
+  const b=document.createElement('button');b.textContent=text
+  b.onclick=()=>{if(step===n)advance(i)};return b
+ }))
+ mix()
+ choices.firstChild.focus({preventScroll:true})
+}
+function advance(i){
+ switch(step){
+ case 0: track.volume=.68;play(track);play(tones[0]);show(1,'一位迟来的客人','她收起伞，小心地抖了抖两张电车票上的雨水。',['这么晚了，还在等人吗？']);break
+ case 1: play(tones[1]);show(2,'米娜','我姐坐末班车回来。能给我做杯喝起来像家里的饮料吗？',['抹茶','蜜桃茶']);break
+ case 2: play(tones[1]);show(3,i?'米娜  /  蜜桃茶':'米娜  /  抹茶',i?'小时候每次出远门，姐姐都要往我兜里塞个桃子。今天我们绕远一点走回去吧。':'鼻尖沾上奶泡了？我姐以前管这个叫“小雪胡子”。',['收款']);break
+ case 3: tickets=1;play(tones[2]);show(4,'已收款  /  金币 +1','姐妹俩从车窗探出手，朝你挥了挥。桌上那只杯子还是暖的。',['再来一次']);break
+ case 4: track.pause();for(const a of tones)a.pause();tickets=0;show(0,'打烊前','你刚把最后一把椅子倒扣在桌上，玻璃窗就被人轻轻敲了两下。',['开门'])
+ }
+}
+choices.firstChild.onclick=()=>{if(!step)advance(0)}
+</script><script>
+
+</script><script defer src="steps.js"></script></body></html>

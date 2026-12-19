@@ -18,7 +18,7 @@
 <h2>对白听不清时，先试哪一版？</h2>
 <p>把 03 号放在旅馆场景，先用标准版。保持配音音量不变，换成同编号的对白版。它在约 1.8 kHz 一带减弱了部分中频。如果整首压低反而听不出节奏，可以先试这种做法。</p>
 <p>在 Godot 4 里把一份 OGG 拖进 <code>AudioStreamPlayer</code> 的 Stream。若要在角色开口时自动调低音量，可用<a href="dialogue-ducking.html">免费 Godot 示例</a>。在 Ren’Py 中可先把一首曲子复制到 <code>game/audio</code>，改名为 <code>inn.ogg</code>，在剧情中试用 <code>play music "audio/inn.ogg" fadein 1.0</code>。循环衔接请在实际场景测试。</p>
-<p>想听同曲差异？<a href="https://studio.yanjiusuo.ltd/winter-listen">比较标准版与对白版</a>。只缺按钮和音效？<a href="https://mbd.pub/o/bread/YZaYl5tpag==">查看冬日咖啡馆界面包</a>。</p>
+<p>想听同曲差异？<a href="https://studio.yanjiusuo.ltd/winter-listen">比较标准版与对白版</a>。<a href="cafe/zh.html?via=zh">试玩末班电车，听对话中的音量变化</a>。只缺按钮和音效？<a href="https://mbd.pub/o/bread/YZaYl5tpag==">查看冬日咖啡馆界面包</a>。</p>
 <footer>音乐与示意图使用 AI 辅助制作。购买版可用于商业游戏及视频，禁止原始文件转售和登记音频指纹。试听仅供选曲，不含配图授权。</footer>
 <script>
 const player=document.querySelector('audio'),buttons=[...document.querySelectorAll('button')],cue=document.getElementById('cue'),lines=['把这一段留给旅人落座后的第一句对白。','试着配一次选择商品和确认购买的动作。','让角色沿雪地走九秒，再决定是否要加脚步声。','试着让一封信的最后一行在尾音出现。','听一听战斗开始时，第一下攻击是否清晰。'];
