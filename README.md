@@ -8,6 +8,12 @@
 
 Open the door for one last customer. Serve matcha or peach tea, hear the music fade under her reply and collect a coin. The ZIP works on its own. The example uses one music loop with a volume change. [Cozy Frost](https://honghongstudio.itch.io/cozy-frost-ui-audio-kit) adds separate dialogue mixes and more UI. AI-assisted story, code, music and background. The new sample’s [media license](docs/cafe/game/media/LICENSE.txt) is separate from its [code license](docs/cafe/CODE-LICENSE.txt).
 
+## Switch between two music mixes without restarting
+
+[Godot setup and diagram](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/winter-mix.html) · [MIT script](docs/winter_mix.gd) · [Listen to the inn scene](https://studio.yanjiusuo.ltd/winter-listen?via=hub#inn)
+
+Use two aligned exports of the same track. The script fades between them when a dialogue line starts or ends. Tested with Godot 4.7.2. Audio is separate.
+
 ## Three free Ren’Py choice screens
 
 [Download the script ZIP](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/RenPy-Lite-Screens.zip) · [Calls and upgrade notes](renpy/README.md)
@@ -41,7 +47,7 @@ Each preview has two choices, short feedback sounds and two versions of a music 
 - [Lost Signal VHS](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/demos/lost-signal-vhs/) — Play a mystery tape or eject it. Listen for the difference between the two actions. [Full kit](https://honghongstudio.itch.io/lost-signal-vhs-horror-ui-audio-kit)
 - [Neon Breach](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/demos/neon-breach/) — Choose a route through the city. Test a terminal menu against a synth track. [Full kit](https://honghongstudio.itch.io/neon-breach-cyberpunk-ui-audio-kit)
 
-[Compare Winter Hearth music with your own voice clip](https://studio.yanjiusuo.ltd/winter-listen) · [Full music pack](https://honghongstudio.itch.io/winter-hearth-christmas-music-pack)
+[Compare Winter Hearth music with your own voice clip](https://studio.yanjiusuo.ltd/winter-listen?via=hub#inn) · [Full music pack](https://honghongstudio.itch.io/winter-hearth-christmas-music-pack)
 
 ## Integrating the files
 

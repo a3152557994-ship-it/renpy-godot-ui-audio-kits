@@ -57,11 +57,12 @@ details{margin-top:20px}summary{color:#ffd398;cursor:pointer}video{display:block
 <div class="box"><div aria-live="polite" aria-atomic="true"><small id="name">Closing time</small><h1>The Last Tram</h1>
 <p id="line">You’re stacking the chairs when someone taps on the glass.</p></div>
 <div class="actions"><button>Open the door</button></div>
-<span id="mix">One last order · Sound starts when you open the door.</span><span id="next" hidden><a class="kit" href="https://honghongstudio.itch.io/cozy-frost-ui-audio-kit">Need a second scene? Compare the paid kit ↗</a></span></div></article>
+<span id="mix">One last order · Sound starts when you open the door.</span><span id="next" hidden><a class="kit" href="https://honghongstudio.itch.io/cozy-frost-ui-audio-kit">Add a second scene · See paid extras ↗</a></span></div></article>
 <nav><div><h2>Make this scene your own</h2><p>Edit both replies in Ren’Py 8 or Godot 4. No purchase or sign-in.</p></div>
 <a class="download" href="../Last-Tram-Cafe.zip" download>Free project ZIP ↓</a></nav>
 <p class="note">Included here · One café, one music loop, three effects and a volume fade. Commercial game use is allowed under the <a href="game/media/LICENSE.txt">media license</a>. Background, music, code and story use AI assistance.</p>
-<p>Building more scenes? <a id="kit" href="https://honghongstudio.itch.io/cozy-frost-ui-audio-kit">See the full Cozy Frost kit on itch.io</a> for 60 UI PNGs, 20 effects, two backgrounds and three tracks with separate dialogue mixes. Some files overlap with this sample.</p>
+<p><strong>Need an inventory or a second location?</strong> <a id="kit" href="https://honghongstudio.itch.io/cozy-frost-ui-audio-kit">Compare the paid Cozy Frost kit</a>. Beyond this sample you get 56 more UI PNGs, 17 more sound effects, a sunset backdrop and two more pieces of music. All three tracks in the paid kit include a separate dialogue mix.</p>
+<p class="note">Scoring a winter scene? <a href="https://studio.yanjiusuo.ltd/winter-listen?via=cafe#inn">Try your own dialogue over an inn track</a>. Winter Hearth is a separate music pack, sold independently of Cozy Frost.</p>
 <details id="watch"><summary>Watch the 14-second walkthrough with sound</summary>
 <video playsinline controls preload="none" src="Last-Tram.mp4" aria-label="Café walkthrough with music and sound effects"></video>
 <p class="note">The bell rings. Mina orders matcha. The music softens while she speaks, then rises as the coin chimes. This clip uses the sample’s AI-assisted background and music.</p></details>
@@ -109,4 +110,12 @@ function advance(i){
 choices.firstChild.onclick=()=>{if(!step)advance(0)}
 </script><script>
 if(location.hash==='#watch'){document.querySelector('#watch').open=true;document.querySelector('#watch').scrollIntoView()}
+</script><script>
+if (new URLSearchParams(location.search).get('via') === 'creem') {
+ for(const a of document.querySelectorAll('a.kit,#kit')) a.href='https://www.creem.io/product/prod_1UzulyIov62x4xjs0iYaxM'
+ document.querySelector('a[href*="winter-listen"]').href='https://studio.yanjiusuo.ltd/winter-listen?via=creem#inn'
+ const follow=document.getElementById('follow')
+ follow.href='https://www.creem.io/stores/honghongstudio'
+ follow.textContent='See all kits on Creem'
+}
 </script><script defer src="steps.js"></script></body></html>

@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switch music mixes under dialogue in Godot 4 · Free GDScript</title>
+<meta name="description" content="Crossfade two aligned music mixes in Godot without restarting. Download the free MIT script and try it with an RPG inn scene.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151915;color:#f7ede0;font:17px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{width:min(100% - 38px,920px);margin:auto;padding:22px 0 44px}header{display:flex;justify-content:space-between;font-size:14px;margin-bottom:26px;gap:8px}
+a{color:#efc889;text-underline-offset:4px}header a{text-decoration:none}h1,h2,p{margin:0 0 14px}h1{font:500 clamp(36px,5vw,62px)/1.05 Georgia;letter-spacing:-.035em}h2{font:normal 29px/1.12 Georgia}
+small{color:#b6d2bd;display:block;letter-spacing:1.7px;font-size:12px;font-weight:700;margin:0 0 14px}
+section{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:34px;margin:0 0 36px}nav{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:600;margin:20px 0 10px}
+nav a:first-child{background:#f8cc82;color:#291d0f;border-radius:7px;padding:12px 15px;text-decoration:none}
+figure{margin:0;padding:22px;background:#213128;border:1px solid #405242;border-radius:14px;color:#fff6e4}
+figcaption,.soft,footer{color:#bfd1be;font-size:14px}svg{display:block;max-width:100%;margin-bottom:10px}svg text{font:600 14px Arial}
+hr{border:none;border-top:1px solid #435046;margin:25px 0}li{margin:8px 0}ol{padding-left:22px}code,pre{font: .91em/1.65 ui-monospace,monospace;color:#ffe2aa;overflow-wrap:anywhere}
+pre{background:#101310;border:1px solid #394538;padding:16px 22px;white-space:pre-wrap;border-radius:9px}article{max-width:735px}
+@media(max-width:740px){section{display:block;margin-bottom:25px}figure{margin-top:19px;padding:16px}main{padding-top:15px}header{margin-bottom:25px}nav{gap:12px}body{font-size:16px}svg{max-height:155px;margin:auto}pre{font-size:13px;padding:12px}}
+</style></head>
+<body><main><header><a href="./">Honghong Studio</a><a href="cafe/?via=hub">Free café project ↗</a></header>
+<section><div><small>GODOT 4 · AUDIO</small><h1>Keep the music going when dialogue starts</h1>
+<p>The innkeeper says “You made it back.” Bring in a softer mix for the line, then return to the original on the same beat.</p>
+<nav><a href="winter_mix.gd" download>Download free .gd</a><a href="https://studio.yanjiusuo.ltd/winter-listen?via=tutorial#inn">Hear both mixes ↗</a></nav>
+<div class="soft">One MIT script · Tested in Godot 4.7.2 · Bring your own audio</div></div>
+<figure><small>ONE TIMELINE · TWO MIXES</small>
+<svg viewBox="0 0 350 177" role="img" aria-label="Standard mix fades down as dialogue mix fades in, then the two return to their original levels.">
+<rect x="98" y="12" width="157" height="125" rx="5" fill="#2f4436"/><g stroke="#506255" stroke-dasharray="3 7"><path d="M4 65H346M4 98H346"/></g>
+<path d="M5 35H76L120 132H233L277 35H345" stroke="#ffcb77" stroke-width="4" fill="none"/>
+<path d="M5 132H76L120 35H233L277 132H345" stroke="#85dfca" stroke-width="4" fill="none"/>
+<text x="4" y="21" fill="#ffcb77">Standard</text><text x="130" y="24" fill="#85dfca">Dialogue mix</text>
+<text x="128" y="160" fill="#f4eadb">Spoken line</text></svg>
+<figcaption>Each fade takes 0.22 seconds by default. Skip the line early and the fade reverses from the current blend.</figcaption></figure></section>
+<article><h2>Try it with the inn music</h2>
+<ol><li>Add a plain <code>Node</code> named <code>Music</code> to your scene. Attach <code>winter_mix.gd</code>.</li>
+<li>Choose <strong>Download demo</strong> on <a href="https://honghongstudio.itch.io/winter-hearth-christmas-music-pack">Winter Hearth</a>. Import track 03 from both folders. In the Inspector, assign the <code>Demo_OGG</code> version to Standard and the <code>Demo_DialogueSafe</code> version to Dialogue.</li>
+<li>Run the scene with Autoplay on. In the parent node, connect your dialogue events to these methods.</li></ol>
+<pre>func open_dialogue() -&gt; void:
+    $Music.set_dialogue(true)
+
+func close_dialogue() -&gt; void:
+    $Music.set_dialogue(false)</pre>
+<p>Try skipping a line midway through the fade. Call <code>set_dialogue()</code> on each change. Calling <code>play()</code> again restarts playback.</p>
+<p>Use aligned exports of the same performance with matching duration and start points. Match loop settings for both OGG files or use two non-looping WAVs. Both mixes play together, so allow for two audio streams. The script cannot detect different musical timing.</p>
+<hr><h2>Only have one track?</h2><p><a href="dialogue-ducking.html">Try a volume fade</a> or <a href="cafe/?via=hub">play The Last Tram</a>. The editable café example uses a single music loop. Its UI and the winter soundtrack are separate products.</p>
+<footer>AI-assisted code. No recordings are included. The demo pack is for auditioning. Check the music license before releasing a game.</footer></article>
+</main></body></html>
