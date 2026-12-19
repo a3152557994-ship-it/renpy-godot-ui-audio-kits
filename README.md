@@ -2,6 +2,12 @@
 
 [Try six interactive scenes](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/) · [Build a working Godot button](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/tutorial.html) · [Download free UI samples](https://honghongstudio.itch.io/free-zero-ai-ui-starter-godot-renpy)
 
+## Three free Ren’Py choice screens
+
+[Download the script ZIP](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/RenPy-Lite-Screens.zip) · [Calls and upgrade notes](renpy/README.md)
+
+Try a café order, a phone reply or a cyber route. Copy one Lite .rpy into game/ and call its screen. It works without any asset folder. Matching Lite buttons and click sounds are optional. Older files with these names required Pro. Keep the original if your project uses its global styles or helpers.
+
 ## A five-slot RPG inventory row in Godot 4
 
 [Choose five rewards in the loot bar builder](https://studio.yanjiusuo.ltd/arcane-relics-preview) · [View the GDScript](examples/loot-bar/loot_bar.gd) · [Get the free PNGs](https://honghongstudio.itch.io/free-40-transparent-rpg-cyber-icons)
@@ -33,7 +39,7 @@ Each preview has two choices, short feedback sounds and two versions of a music 
 
 ## Integrating the files
 
-- Start with a copy of your project. The [Godot templates](addons/honghong_adaptive_audio_ui/) and [Ren’Py examples](renpy/) expect matching asset folders. Use the supplied sample or licensed files and check the paths before merging.
+- Start with a copy of your project. The [Godot themes](addons/honghong_adaptive_audio_ui/) and non-Lite [Ren’Py templates](renpy/) expect their matching Pro folders. Import only the theme you own.
 - For the free farm sample, copy the inner \`PixelHarvest_Lite_Free\` folder to the project root. Use its matching theme instead of pointing a Pro template at Lite images.
 - The Lite and Pro farm kits and Cozy Frost v1.1 share an audio helper class. When combining kits keep a single copy of the declaration \`CozyFrostAdaptiveAudio\`. Preserve references in existing projects. Other scripts can have the same filename and different classes.
 - The browser examples are previews. They do not ship the game logic for a shop or inventory. Browser code and sample dialogue use AI assistance. Check each product’s separate disclosure before using it for a jam.
