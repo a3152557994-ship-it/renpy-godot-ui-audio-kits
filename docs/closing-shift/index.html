@@ -1,6 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Closing Shift · Free Godot 4 slider and café order example</title>
 <meta name="description" content="Build a Godot slider that measures matcha, updates a progress bar and completes one café order. Try it in the browser and download the standalone project.">
+<link rel="canonical" href="https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/closing-shift/">
+<meta property="og:title" content="Closing Shift · A Godot 4 café order you can edit">
+<meta property="og:description" content="Try the slider, serve a matcha and borrow the one-order logic for your own game. Free sample code.">
+<meta property="og:image" content="https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/closing-shift/cover.png">
+<meta property="og:image:alt" content="A cup of matcha and a slider set to three scoops">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/closing-shift/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../cafe/game/media/cup.png">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#382219;background:#f7efdd;font:16px/1.6 system-ui,'PingFang SC',sans-serif}
@@ -37,7 +45,7 @@ footer{font-size:16px;max-width:820px}a{color:#115843;text-underline-offset:4px;
 </article></section>
 <footer>
 <a class="cta" href="../ClosingShift-Godot.zip" download>Download the free Godot project</a>
-<a href="#build">Setup &amp; troubleshooting</a>
+<a href="#build">Setup &amp; troubleshooting</a> · <a href="https://github.com/a3152557994-ship-it/renpy-godot-ui-audio-kits/tree/main/examples/closing-shift">Read the source on GitHub</a>
 <p><b>Free code, no purchase needed.</b> Both looks play the same order. This web mock-up uses CSS and the free café art. The Godot download starts with native controls. It includes the logic, not the pictures, sounds or paid skin.</p>
 <h2 id="build">Make it yours in Godot 4</h2>
 <ol><li>Unzip the project, import <code>project.godot</code> and press F5. Choose three scoops. After you serve, the button locks until you reset.</li>
@@ -65,7 +73,7 @@ el('reset').onclick=()=>{served=false;dose.value=0;sync();dose.focus()};
 for(const id of ['plain','cozy'])el(id).onclick=()=>{document.querySelector('article').dataset.art=id==='plain'?'no':'yes';for(const key of ['plain','cozy'])el(key).setAttribute('aria-pressed',String(id===key))};
 
 const params=new URLSearchParams(location.search),seen=new Set();
-const src=['shiftlog','shiftzip'].includes(params.get('via'))?params.get('via'):'shift';
+const src=['shiftlog','shiftzip','shiftgh','shiftstore'].includes(params.get('via'))?params.get('via'):'shift';
 function mark(ev){
  if(seen.has(ev)||location.origin!=='https://a3152557994-ship-it.github.io'||params.has('no_counts')||navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;
  seen.add(ev);

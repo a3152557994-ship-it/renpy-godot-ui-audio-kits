@@ -2,11 +2,15 @@
 
 [Try six interactive scenes](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/) · [Build a working Godot button](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/tutorial.html) · [Download free UI samples](https://honghongstudio.itch.io/free-zero-ai-ui-starter-godot-renpy)
 
-## Closing Shift · build a working matcha slider in Godot 4
+## Closing Shift · a café order in Godot 4
 
-[Play the order](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/closing-shift/) · [Get the standalone Godot project](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/ClosingShift-Godot.zip)
+[**Play one order**](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/closing-shift/?via=shiftgh) · [Open the scripts](examples/closing-shift) · [Get the standalone project](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/ClosingShift-Godot.zip)
 
-Set the dose to three, serve once, then reset. Reuse the controls without the story. The project runs with native controls. Existing Cozy Frost owners can add their UI folder without copying audio scripts. MIT code, AI-assisted. Paid images are separate.
+![Recipe diagram. At two scoops the button stays locked, at three you can serve, at five the order is too strong.](docs/closing-shift/recipe.png)
+
+Try to serve twice. The button checks the recipe before paying out a single coin. Set your own target in [shift.gd](examples/closing-shift/ClosingShift/shift.gd) or borrow just the slider and meter for a crafting scene.
+
+The project runs offline with built-in controls. The web preview uses separate art. MIT example code, AI-assisted code and writing.
 
 ## The Last Tram · a free café scene for Ren’Py 8 and Godot 4
 
