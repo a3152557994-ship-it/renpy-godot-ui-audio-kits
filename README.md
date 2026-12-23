@@ -2,6 +2,12 @@
 
 [Try six interactive scenes](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/) · [Build a working Godot button](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/tutorial.html) · [Download free UI samples](https://honghongstudio.itch.io/free-zero-ai-ui-starter-godot-renpy)
 
+## Closing Shift · build a working matcha slider in Godot 4
+
+[Play the order](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/closing-shift/) · [Get the standalone Godot project](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/ClosingShift-Godot.zip)
+
+Set the dose to three, serve once, then reset. Reuse the controls without the story. The project runs with native controls. Existing Cozy Frost owners can add their UI folder without copying audio scripts. MIT code, AI-assisted. Paid images are separate.
+
 ## The Last Tram · a free café scene for Ren’Py 8 and Godot 4
 
 [Play in your browser](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/cafe/) · [Get both editable projects](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/Last-Tram-Cafe.zip) · [Change the dialogue](docs/cafe/README.txt)

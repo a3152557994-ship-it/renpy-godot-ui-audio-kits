@@ -3,7 +3,17 @@
 *{box-sizing:border-box}body{margin:0;color:#f9f1df;background:#181b21;font:16px/1.55 system-ui}main,header,footer{max-width:1100px;padding:20px;margin:auto}header{padding-top:42px}h1,h2{font:normal 44px/1.12 Georgia,serif;margin:10px 0}h1{font-size:clamp(33px,5.5vw,58px)}h2{font-size:28px}header p{max-width:690px}p{color:#ddd9d5;margin:7px 0 16px}small{color:#f6c079;letter-spacing:1.8px}nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center}a{color:#ffcf8d;text-underline-offset:4px}.primary{background:#ffd198;color:#29201a;text-decoration:none;font-weight:670;padding:10px 16px;border-radius:8px}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}article{border:1px solid #4b4744;border-radius:14px;background:#242831;overflow:hidden;display:flex;flex-direction:column}img{display:block;width:100%}div{padding:12px 19px 0}article nav{margin-top:auto;padding:0 19px 19px}footer{font-size:14px}a:focus-visible{outline:3px solid #5fd}.campaign{grid-column:1/-1;background:#342921;padding:21px;border-radius:14px}.campaign p{max-width:780px}@media(max-width:700px){main{grid-template-columns:1fr}header{padding-top:24px}main,header,footer{padding-inline:14px}nav{gap:12px}body{font-size:15px}}
 code{overflow-wrap:anywhere;font-size:.94em;color:#fee9c3}.primary{max-width:100%}</style></head><body>
 <header><small>HONGHONG STUDIO　/　GODOT 4</small><h1>Make a button you can hear</h1>
-<p>Press Harvest to see a turnip and hear a crop pop. Already using Cozy Frost? Switch to a café scene in a fresh copy of the same example.</p><nav><a class="primary" href="OneButton-Godot4.zip" download>Download the example code</a><a href="https://honghongstudio.itch.io/free-zero-ai-ui-starter-godot-renpy">Get free art and sounds</a></nav></header>
+<nav aria-label="Pick a scene"><a class="primary" href="#farm">Farm menu · start here</a><a id="shift" href="closing-shift/">Café · try a free Godot slider</a><a id="tram" href="cafe/?via=hub">Café · free Godot &amp; Ren’Py story</a></nav>
+<small>Separate café examples use AI-assisted content. Open each in its own project.</small>
+<script>
+const entry=new URLSearchParams(location.search);
+for(const id of ['shift','tram']){
+const a=document.getElementById(id),u=new URL(a.href);
+if(entry.get('via')==='starterzip')u.searchParams.set('via',id==='shift'?'shiftzip':'starterzip');
+if(entry.has('no_counts'))u.searchParams.set('no_counts','1');
+a.href=u.href
+}
+</script><p id="farm">Press Harvest to see a turnip and hear a crop pop. Already using Cozy Frost? Switch to a café scene in a fresh copy of the same example.</p><nav><a class="primary" href="OneButton-Godot4.zip" download>Download the example code</a><a href="https://honghongstudio.itch.io/free-zero-ai-ui-starter-godot-renpy">Get free art and sounds</a></nav></header>
 <main>
 <article><img src="demos/pixel-harvest/wide.jpg" alt="Web preview of the farm kit"><div><small>01　/　FREE PATH</small><h2>Pick one asset folder</h2><p>Unzip the example code. In the free starter, open <code>PixelHarvest_ZeroAI</code> and copy its inner <code>PixelHarvest_Lite_Free</code> folder next to <code>project.godot</code>. Keep the original folder name.</p><p>The image above shows the web preview. The Godot example is a smaller test of one button, one sound and an icon.</p></div><nav><a href="demos/pixel-harvest/">Try the farm in your browser</a></nav></article>
 <article><div><small>02　/　RUN</small><h2>Make the first click count</h2><p>Import <code>project.godot</code> in Godot 4 and run <code>menu.tscn</code>. Click Harvest twice. The icon appears, the sound plays and the count reaches two. Reset clears the count and stops the sound.</p>

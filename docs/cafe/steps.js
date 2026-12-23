@@ -7,7 +7,7 @@
  const seen=new Set()
  let ref=''
  try{ref=new URL(document.referrer).hostname}catch{}
- const source=['starter','shop','creem','winter','clip','studio','hub','zh'].includes(q.get('via'))?q.get('via'):
+ const source=['starterzip','starter','shop','creem','winter','clip','studio','hub','zh'].includes(q.get('via'))?q.get('via'):
     ref==='honghongstudio.itch.io'?'itch':ref===location.hostname?'hub':ref==='studio.yanjiusuo.ltd'?'studio':'other'
  function mark(event){
    if(seen.has(event))return
