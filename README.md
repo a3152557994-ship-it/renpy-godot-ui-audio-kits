@@ -8,6 +8,31 @@
 
 Add a four-second snowfall to a holiday jam or winter scene. Import the sample project or slice the transparent PNG into **8 columns × 6 rows** and play frames 0–47 at 12 fps. Commercial games are covered by the [Snowlight license](docs/snowlight/LICENSE.txt). AI-assisted code and procedural graphics. The preview backdrop stays on the web.
 
+## Keep the music soft until the last choice closes
+
+In a winter inn, the keeper says “You made it back.” A choice panel opens before the last word ends. The line closes first. If it restores the music on its own, the score swells while the player is still choosing.
+
+[Compare the same 18 seconds in both mixes](https://studio.yanjiusuo.ltd/winter-listen?via=ghmix#inn). Press **Play**, read the line, then switch to **Dialogue mix** without restarting. You can try your own voice locally. The preview uses AI-assisted music and art. The three full demo tracks are for testing, and the separate paid pack licenses the full songs for release.
+
+In Godot 4, save [dialogue_hold.gd](docs/dialogue_hold.gd) at the project root. Give each line or panel a ticket. Connect the signal once to a child named Music running [winter_mix.gd](docs/winter_mix.gd). You can also connect your own volume control. Both scripts are free under the MIT license and work with your own audio.
+
+```gdscript
+extends Node
+
+var hold = preload("res://dialogue_hold.gd").new()
+
+func _ready() -> void:
+    hold.speaking_changed.connect($Music.set_dialogue)
+
+    # A quick check. Move each call into the matching UI event in your game.
+    var line = hold.begin()
+    var choices = hold.begin()
+    hold.finish(line)     # The choice panel is still open.
+    hold.finish(choices)  # Only now does the standard mix return.
+```
+
+Call `hold.reset()` on skip-all or scene exit. A late callback for the old line cannot close a new line. In Godot 4.7.2 the silent test emitted just one on/off pair for overlapping panels, including a duplicate close. This checks event order, not the mix on your speakers. AI-assisted example.
+
 ## Closing Shift · a café order in Godot 4
 
 [**Play one order**](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/closing-shift/?via=shiftgh) · [Open the scripts](examples/closing-shift) · [Get the standalone project](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/ClosingShift-Godot.zip)
@@ -26,7 +51,7 @@ Open the door for one last customer. Serve matcha or peach tea, hear the music f
 
 ## Switch between two music mixes without restarting
 
-[Godot setup and diagram](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/winter-mix.html) · [MIT script](docs/winter_mix.gd) · [Listen to the inn scene](https://studio.yanjiusuo.ltd/winter-listen?via=hub#inn)
+[Godot setup and diagram](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/winter-mix.html) · [MIT script](docs/winter_mix.gd) · [Listen to the inn scene](https://studio.yanjiusuo.ltd/winter-listen?via=ghmix#inn)
 
 Use two aligned exports of the same track. The script fades between them when a dialogue line starts or ends. Tested with Godot 4.7.2. Audio is separate.
 
@@ -63,7 +88,7 @@ Each preview has two choices, short feedback sounds and two versions of a music 
 - [Lost Signal VHS](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/demos/lost-signal-vhs/) — Play a mystery tape or eject it. Listen for the difference between the two actions. [Full kit](https://honghongstudio.itch.io/lost-signal-vhs-horror-ui-audio-kit)
 - [Neon Breach](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/demos/neon-breach/) — Choose a route through the city. Test a terminal menu against a synth track. [Full kit](https://honghongstudio.itch.io/neon-breach-cyberpunk-ui-audio-kit)
 
-[Compare Winter Hearth music with your own voice clip](https://studio.yanjiusuo.ltd/winter-listen?via=hub#inn) · [Full music pack](https://honghongstudio.itch.io/winter-hearth-christmas-music-pack)
+[Compare Winter Hearth music with your own voice clip](https://studio.yanjiusuo.ltd/winter-listen?via=ghmix#inn) · [Full music pack](https://honghongstudio.itch.io/winter-hearth-christmas-music-pack)
 
 ## Integrating the files
 
