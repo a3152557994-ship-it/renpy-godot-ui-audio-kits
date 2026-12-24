@@ -4,6 +4,7 @@
 <meta property="og:title" content="Snowlight · Free snow overlay for Godot 4 &amp; 2D games">
 <meta property="og:image" content="https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/snowlight/card.png">
 <meta property="og:description" content="See a winter inn with and without snow. Get the animated PNG sheet and working Godot 4 scene.">
+<link rel="canonical" href="https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/snowlight/">
 <style>
 *{box-sizing:border-box}body{background:#071c2b;color:#fff4d9;margin:0;font:16px/1.52 system-ui,sans-serif}
 main{width:min(95%,1080px);margin:auto;padding:17px 0 32px}header,nav{display:flex;justify-content:space-between;align-items:center;gap:15px}
@@ -21,6 +22,9 @@ section{display:grid;grid-template-columns:1.07fr 1fr;gap:5%;padding-top:24px;ma
 h2{font:normal 32px/1.12 Georgia,serif;margin:0 0 14px}.action{display:inline-block;padding:13px 18px;color:#0a2934;background:#ffce8b;border-radius:9px;text-decoration:none;font-weight:720}
 strong{color:#fff0cf}footer{font-size:13px;margin-top:32px} @media(max-width:680px){main{width:93%;padding-top:14px}section{grid-template-columns:1fr;gap:18px}nav{gap:10px}header{font-size:10px}button{padding:9px 12px}.words{display:block;bottom:3%}.words .tag{font-size:10px;letter-spacing:1px}h1{font-size:8vw}h2{font-size:28px}nav small{font-size:12px}p{font-size:15px}}
 .gift{grid-template-columns:1.05fr 1fr;align-items:center;margin-top:30px}.gift img{width:100%;display:block;border-radius:12px;border:1px solid #45606a}.label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#ffcf8c;margin-bottom:12px}.gift a{font-weight:650}.gift p{font-size:15px}details{margin-top:12px}summary{cursor:pointer;color:#ffce8b}.gift strong{font-weight:670}@media(max-width:680px){.gift{grid-template-columns:1fr;gap:14px}.gift img{order:2}#snow small{display:inline-block}#snow .action{margin:0 0 7px}}
+.score{display:flex;align-items:center;gap:12px 30px;justify-content:space-between;background:#112f40;border-left:3px solid #e6ad73;padding:14px 19px;margin:17px 0 22px}
+.score p{margin:0}.score a{font-weight:660}.score>a{flex-shrink:0;padding:9px 0}
+@media(max-width:720px){.score{display:block;padding:11px 14px}.score>a{display:inline-block;font-size:15px;padding:9px 0 4px}}
 </style></head><body>
 <main><header><a href="../">✷ &nbsp; HONGHONG STUDIO</a><a href="#snow">Free download ↓</a></header>
 <div class="hero"><svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-label="Preview of a small inn in a snowy pine forest">
@@ -49,12 +53,15 @@ strong{color:#fff0cf}footer{font-size:13px;margin-top:32px} @media(max-width:680
 <nav><div><button id="toggle">Hide snow</button> <button id="pause">Pause</button></div><small>4 seconds · 48 frames · the actual free overlay</small></nav>
 <div id="snow"><a class="action" href="https://github.com/a3152557994-ship-it/renpy-godot-ui-audio-kits/releases/download/v1.5.0/Snowlight-Free-Snow-Godot4-v1.zip">Get First Snow · free ZIP ↓</a> &nbsp; <small><a href="Snowlight-Free-Snow-Godot4-v1.zip" download>Backup ZIP</a></small>
 <p>One transparent sprite sheet and a working Godot 4 scene. No login. <a href="LICENSE.txt">Commercial game use included</a>. The inn is preview scenery only.</p></div>
+<aside class="score" aria-label="Optional soundtrack">
+<p><strong>Inside the inn</strong> · <a href="../winter-hearth.html">Hear 5 scenes in 45s</a></p>
+<a href="https://honghongstudio.itch.io/winter-hearth-christmas-music-pack">Try 3 songs or get all 20 on itch.io →</a></aside>
 <section><article><h2>Finishing a holiday game?</h2>
 <p><strong>Godot 4.</strong> Unzip and run the included project. For your own scene copy the Snowlight folder into res:// and drag in Snowlight.tscn. Put your dialogue on a higher layer.</p>
 <p><strong>Other engines.</strong> Slice the PNG into 8 columns and 6 rows of 320 × 180. Loop frames 0–47 at 12 fps. Use nearest filtering.</p></article>
 <article><h2>Take the scene indoors</h2>
 <p>Step inside and let the innkeeper speak. Try <a href="https://honghongstudio.itch.io/free-12-voice-safe-game-bgm-sampler">two short winter music clips</a> free in a commercial game.</p>
-<p>Need longer dialogue? <a href="https://honghongstudio.itch.io/winter-hearth-christmas-music-pack">Compare two mixes of a winter score</a>. The three full demo tracks are for testing. Purchase includes the full game music license.</p>
+<p>For a longer conversation, <a href="https://studio.yanjiusuo.ltd/winter-listen?via=hub#inn">switch mixes as the innkeeper speaks</a>. The three full demo tracks are for testing. Buy the music pack to ship the full songs.</p>
 <p>Building a shop? <a href="../closing-shift/">Try a free café order</a> or <a href="https://honghongstudio.itch.io/cozy-frost-ui-audio-kit">see the complete café kit</a>.</p></article></section>
 <section class="gift">
 <img src="maker-preview.png" alt="Snowlight’s offline tool showing a row of warm glowing lights over the inn and the PNG export controls." width="1160" height="820" style="height:auto">

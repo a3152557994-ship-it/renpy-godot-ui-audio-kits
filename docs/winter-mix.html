@@ -2,6 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Switch music mixes under dialogue in Godot 4 · Free GDScript</title>
 <meta name="description" content="Crossfade two aligned music mixes in Godot without restarting. Download the free MIT script and try it with an RPG inn scene.">
+<link rel="canonical" href="https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/winter-mix.html">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#151915;color:#f7ede0;font:17px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
 main{width:min(100% - 38px,920px);margin:auto;padding:22px 0 44px}header{display:flex;justify-content:space-between;font-size:14px;margin-bottom:26px;gap:8px}
@@ -14,12 +15,13 @@ figcaption,.soft,footer{color:#bfd1be;font-size:14px}svg{display:block;max-width
 hr{border:none;border-top:1px solid #435046;margin:25px 0}li{margin:8px 0}ol{padding-left:22px}code,pre{font: .91em/1.65 ui-monospace,monospace;color:#ffe2aa;overflow-wrap:anywhere}
 pre{background:#101310;border:1px solid #394538;padding:16px 22px;white-space:pre-wrap;border-radius:9px}article{max-width:735px}
 @media(max-width:740px){section{display:block;margin-bottom:25px}figure{margin-top:19px;padding:16px}main{padding-top:15px}header{margin-bottom:25px}nav{gap:12px}body{font-size:16px}svg{max-height:155px;margin:auto}pre{font-size:13px;padding:12px}}
-</style></head>
+.pair{font-size:15px;line-height:1.5;margin-top:14px;color:#cedad1}.pair a{text-decoration:underline;text-underline-offset:3px}</style></head>
 <body><main><header><a href="./">Honghong Studio</a><a href="cafe/?via=hub">Free café project ↗</a></header>
 <section><div><small>GODOT 4 · AUDIO</small><h1>Keep the music going when dialogue starts</h1>
 <p>The innkeeper says “You made it back.” Bring in a softer mix for the line, then return to the original on the same beat.</p>
 <nav><a href="winter_mix.gd" download>Download free .gd</a><a href="https://studio.yanjiusuo.ltd/winter-listen?via=tutorial#inn">Hear both mixes ↗</a></nav>
-<div class="soft">One MIT script · Tested in Godot 4.7.2 · Bring your own audio</div></div>
+<div class="soft">One MIT script · Tested in Godot 4.7.2 · Bring your own audio</div>
+<p class="pair">Need a matched pair? <a href="https://honghongstudio.itch.io/winter-hearth-christmas-music-pack">Try the two versions of track 03 on itch.io</a>. Look under <strong>Download demo</strong>. Testing is free. Releasing with the full music requires the pack.</p></div>
 <figure><small>ONE TIMELINE · TWO MIXES</small>
 <svg viewBox="0 0 350 177" role="img" aria-label="Standard mix fades down as dialogue mix fades in, then the two return to their original levels.">
 <rect x="98" y="12" width="157" height="125" rx="5" fill="#2f4436"/><g stroke="#506255" stroke-dasharray="3 7"><path d="M4 65H346M4 98H346"/></g>
@@ -30,7 +32,7 @@ pre{background:#101310;border:1px solid #394538;padding:16px 22px;white-space:pr
 <figcaption>Each fade takes 0.22 seconds by default. Skip the line early and the fade reverses from the current blend.</figcaption></figure></section>
 <article><h2>Try it with the inn music</h2>
 <ol><li>Add a plain <code>Node</code> named <code>Music</code> to your scene. Attach <code>winter_mix.gd</code>.</li>
-<li>Choose <strong>Download demo</strong> on <a href="https://honghongstudio.itch.io/winter-hearth-christmas-music-pack">Winter Hearth</a>. Import track 03 from both folders. In the Inspector, assign the <code>Demo_OGG</code> version to Standard and the <code>Demo_DialogueSafe</code> version to Dialogue.</li>
+<li>Choose <strong>Download demo</strong> on <a href="https://honghongstudio.itch.io/winter-hearth-christmas-music-pack">Winter Hearth on itch.io</a>. Import track 03 from both folders. In the Inspector, assign the <code>Demo_OGG</code> version to Standard and the <code>Demo_DialogueSafe</code> version to Dialogue.</li>
 <li>Run the scene with Autoplay on. In the parent node, connect your dialogue events to these methods.</li></ol>
 <pre>func open_dialogue() -&gt; void:
     $Music.set_dialogue(true)
