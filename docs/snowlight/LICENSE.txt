@@ -1,0 +1,9 @@
+Snowlight 1.0 / Honghong Studio / 2026
+This licence covers only the Snowlight files in this ZIP.
+You may use and modify the included overlay PNGs and Godot example code in personal,
+game jam and commercial games, videos and apps. You may distribute them embedded in
+your finished work, including the project source required for a jam. Attribution is
+appreciated but optional. Do not distribute or sell these files as standalone assets,
+tools, libraries, templates or asset packs. No exclusive rights are granted.
+No licence for music or any separate asset pack is granted by this document.
+Provided as is. AI assistance was used for code and procedural graphics.

@@ -2,6 +2,12 @@
 
 [Try six interactive scenes](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/) · [Build a working Godot button](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/tutorial.html) · [Download free UI samples](https://honghongstudio.itch.io/free-zero-ai-ui-starter-godot-renpy)
 
+## Snowlight · free looping snow for Godot 4 and other 2D engines
+
+[**Preview snowfall at the inn**](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/snowlight/) · [Download the free ZIP](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/snowlight/Snowlight-Free-Snow-Godot4-v1.zip)
+
+Add a four-second snowfall to a holiday jam or winter scene. Import the sample project or slice the transparent PNG into **8 columns × 6 rows** and play frames 0–47 at 12 fps. Commercial games are covered by the [Snowlight license](docs/snowlight/LICENSE.txt). AI-assisted code and procedural graphics. The preview backdrop stays on the web.
+
 ## Closing Shift · a café order in Godot 4
 
 [**Play one order**](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/closing-shift/?via=shiftgh) · [Open the scripts](examples/closing-shift) · [Get the standalone project](https://a3152557994-ship-it.github.io/renpy-godot-ui-audio-kits/ClosingShift-Godot.zip)
